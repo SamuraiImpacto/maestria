@@ -257,6 +257,49 @@ body.travado .content{margin-left:0}
 .cap-ok[hidden],#liberar form[hidden]{display:none !important}
 @media (max-width:900px){.cap{min-height:0;padding:84px 0 40px}.cap-grid{grid-template-columns:1fr;grid-template-areas:"topo" "card" "mais";row-gap:26px}.cap-prova{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:480px){.cap{padding-top:76px}.cap .eyebrow{font-size:11px}.cap-lead{font-size:16px;margin-top:14px}.cap-card{padding:20px}.cap-prova b{font-size:19px}.cap-prova div{padding:10px}.cap-lista li{font-size:15px}}
+body.modo-tese #hero,body.modo-tese #conteudo,body.modo-tese .toc,body.modo-tese .toc-toggle,body.modo-tese .progress{display:none !important}
+body.modo-tese .content{margin-left:0}
+.tese-pag[hidden]{display:none}
+.tese-pag{padding:92px 0 70px;animation:entra .35s ease both}
+.tese-wrap{max-width:900px;margin:0 auto;padding:0 20px;box-sizing:border-box}
+.tese-pag .kpis-h>div:last-child:nth-child(odd){grid-column:1/-1}
+.voltar{all:unset;cursor:pointer;font-weight:800;font-size:15px;color:var(--soft);padding:8px 0}
+.voltar:hover,.voltar:focus-visible{color:var(--accent)}
+.tese-topo{margin:18px 0 8px}
+.tese-topo .eyebrow{margin:0 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tese-topo h1{margin:0;font-size:clamp(32px,4.4vw,52px);line-height:1.06}
+.tese-topo .res{margin:14px 0 22px;font-size:18px;color:var(--soft);line-height:1.55;max-width:760px}
+.tese-pag .kpis-h{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.tese-pag .kpis-h>div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column}
+.tese-pag .kpis-h b{font-size:21px;font-weight:900;color:var(--accent);line-height:1.15}
+.tese-pag .kpis-h span{margin-top:6px;font-size:14px;color:var(--ink);line-height:1.35}
+.tese-pag .kpis-h em{margin-top:auto;padding-top:8px;font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.tese-nav{position:sticky;top:0;z-index:6;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:28px -4px 0;padding:12px 4px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tese-nav button{flex:none;font:inherit;font-size:14px;font-weight:800;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--soft);cursor:pointer}
+.tese-nav button:hover,.tese-nav button:focus-visible{border-color:var(--accent);color:var(--ink)}
+.ts-sec{padding:40px 0 8px;scroll-margin-top:70px;border-bottom:1px solid var(--line)}
+.ts-sec>h2{display:flex;align-items:center;gap:14px;margin:0 0 20px;font-size:clamp(24px,3vw,32px)}
+.ts-n{font-size:13px;font-weight:900;letter-spacing:.1em;color:#0a0a00;background:var(--accent);border-radius:8px;padding:5px 8px}
+.ts-sec .persona{padding-bottom:24px}
+.tese-cta,.fim-cta{margin:44px 0 0;padding:34px;border-radius:24px;text-align:center;background:radial-gradient(600px 260px at 50% 0%,rgba(214,255,0,.12),transparent 70%),var(--surface);border:1px solid rgba(214,255,0,.35)}
+.tese-cta .eyebrow,.fim-cta .eyebrow{margin:0 0 8px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tese-cta h2,.fim-cta h3{margin:0 0 10px;font-size:clamp(24px,3vw,32px);line-height:1.15}
+.tese-cta p,.fim-cta p{margin:0 auto 20px;max-width:560px;color:var(--soft)}
+.tese-cta .btn,.fim-cta .btn{font-size:17px;padding:16px 26px}
+.confirma{display:grid;gap:6px;max-width:520px;margin:0 auto;padding:18px 20px;border-radius:16px;background:rgba(74,222,128,.10);border:1px solid rgba(74,222,128,.55);text-align:left;animation:entra .35s ease both}
+.confirma b{font-size:18px;color:#4ade80}.confirma span{font-size:15px;color:var(--ink);line-height:1.5}
+.prox-tese{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;width:100%;margin-top:18px;padding:20px 22px;border-radius:18px;background:var(--surface);border:1px solid var(--line);transition:border-color .2s}
+.prox-tese:hover,.prox-tese:focus-visible{border-color:var(--accent)}
+.prox-tese span{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}.prox-tese b{font-size:19px}
+#eRes{grid-template-columns:repeat(4,minmax(0,1fr))}
+#impacto .videos{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+#impacto .video{border-radius:20px}
+#impacto .video .meta{padding:18px 20px}
+#impacto .video .nome{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+#impacto .video .tema{margin-top:6px;font-size:20px;font-weight:900;line-height:1.25;color:var(--ink)}
+@media (max-width:900px){#eRes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){#impacto .videos{grid-template-columns:1fr}.tese-pag{padding-top:76px}.tese-cta,.fim-cta{padding:24px 18px}.ts-sec{padding-top:30px}}
+@media (prefers-reduced-motion:reduce){.tese-pag,.confirma{animation:none}}
 .passo{display:flex;align-items:center;gap:14px;margin:34px 0 16px}
 .passo-n{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;background:var(--accent);color:#0a0a00}
 .passo b{display:block;font-size:20px;line-height:1.2}
@@ -447,7 +490,6 @@ select optgroup{color:var(--accent);font-style:normal}
   <a href="#espaco">Espaço no seu estado</a>
   <a href="#areas">As teses de cada área</a>
   
-  <a href="#quiz">Teste rápido</a>
   <a href="#impacto">Próximo passo</a>
 </nav>
 <button class="toc-toggle" id="tocToggle" aria-label="Abrir sumário">☰ Sumário</button>
@@ -567,22 +609,13 @@ select optgroup{color:var(--accent);font-style:normal}
   </div>
 </section>
 <div class="aviso" id="aviso" role="status" hidden></div>
-<dialog id="tese" aria-labelledby="teseNome"><div class="tese-box" id="teseBox"></div></dialog>
 
-<section class="section" id="quiz">
-  <div class="wrap narrow reveal">
-    <div class="kicker-line"></div>
-    <h2>Teste rápido: você conhece a demanda da sua área?</h2>
-    <div class="quiz" id="quizBox"></div>
-    <p class="note" id="quizNota"></p>
-  </div>
-</section>
 
 <section class="section" id="impacto" style="background:var(--surface-2)">
-  <div class="wrap narrow reveal">
-    <div class="kicker-line"></div>
-    <h2>Quer essas teses rodando no seu escritório?</h2>
-    <p>A Impacto monta e opera o tráfego dessas teses com os escritórios que a gente acompanha: campanha, criativo, atendimento e acompanhamento do custo por contrato. Clique abaixo e o nosso time te chama no WhatsApp para mostrar o que dá para fazer no seu caso.</p>
+  <div class="wrap reveal">
+    <div class="narrow"><div class="kicker-line"></div>
+    <h2>Quem já roda tese com a Impacto</h2>
+    <p>A Impacto monta e opera o tráfego dessas teses com os escritórios que a gente acompanha: campanha, criativo, atendimento e acompanhamento do custo por contrato. Veja o que eles contam.</p></div>
     <div class="videos">
       <div class="video reveal">
         <button class="frame" onclick="playVid(this,'oz17k6SiXsA')" aria-label="Assistir depoimento do Jeová">
@@ -600,11 +633,17 @@ select optgroup{color:var(--accent);font-style:normal}
       </div>
     </div>
 
-    <button class="btn" id="ctaDiag" type="button">Quero falar com o time da Impacto</button>
-    <p class="note" style="margin-top:22px">Fontes: Justiça em Números 2026 e Painel de Estatísticas do CNJ; TST (assuntos mais recorrentes e Relatório Geral 2025); Boletim Estatístico da Previdência Social, set/2026; Tabela de Honorários da OAB/SP 2026; Lei 8.213/1991. Custos por lead: mediana dos escritórios que a gente acompanha. Material informativo; o advogado decide como aplicar na publicidade dele.</p>
+    <div class="fim-cta">
+      <p class="eyebrow">Próximo passo</p>
+      <h3>Quer essas teses rodando no seu escritório?</h3>
+      <p>Clique e o time da Impacto te chama no WhatsApp para mostrar o que dá para fazer no seu caso.</p>
+      <button class="btn" id="ctaDiag" type="button">Quero falar com o time da Impacto</button>
+    </div>
+    <p class="note" style="margin-top:28px">Fontes: Justiça em Números 2026 e Painel de Estatísticas do CNJ; TST (assuntos mais recorrentes e Relatório Geral 2025); Boletim Estatístico da Previdência Social, set/2026; Tabela de Honorários da OAB/SP 2026; Lei 8.213/1991. Custos por lead: mediana dos escritórios que a gente acompanha. Material informativo; o advogado decide como aplicar na publicidade dele.</p>
   </div>
 </section>
 </div>
+<main id="tesePagina" class="tese-pag" hidden></main>
 </div>
 <script>
 const CALC = [
@@ -792,18 +831,22 @@ const ESPACO = {"uf":{
   }
   function aviso(txt){ var a = document.getElementById("aviso"); a.textContent = txt; a.hidden = false; clearTimeout(aviso.t); aviso.t = setTimeout(function(){ a.hidden = true; }, 6000); }
   // Quer falar com o time: o lead volta para a planilha marcado como QUENTE, com a tese.
-  function quererFalar(tese, cta){
+  function quererFalar(tese, cta, alvo){
     var dados = {}; try{ dados = JSON.parse(ls("teses_dados") || "{}"); }catch(e){}
     if(!dados.whatsapp){ irCadastro(); return; }
     var corpo = {acao: "lead", isca: ISCA, publico: "aberto", nome: dados.nome, whatsapp: dados.whatsapp, area: dados.area, tamanho: dados.tamanho,
       visitante: visitante, origem: ORIG, utm: utmLimpa(), site: "", resumo: {estudo: "teses por área do direito 2026", tese: tese, quer_falar: true, cta: cta}};
     evento("diagnostico");
-    var fim = function(){ aviso("Pronto! O time da Impacto vai te chamar no WhatsApp para falar de " + tese + "."); };
+    var fim = function(){
+      var zf = String(dados.whatsapp || "").slice(-4), pn = String(dados.nome || "").split(" ")[0];
+      if(alvo && alvo.parentNode){ var c = el("div", "confirma"); c.setAttribute("role", "status"); c.appendChild(el("b", "", "Pedido enviado" + (pn ? ", " + pn : "") + " ✓")); c.appendChild(el("span", "", "O time da Impacto vai te chamar no WhatsApp terminado em " + zf + " para falar de " + tese + ". É só ficar de olho nas mensagens.")); alvo.replaceWith(c); }
+      else { aviso("Pronto! O time da Impacto vai te chamar no WhatsApp para falar de " + tese + "."); }
+    };
     if(ENSAIO){ fim(); return; }
     fetch(EDGE, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corpo)}).then(fim, fim);
   }
   function irCadastro(){
-    var dlg = document.getElementById("tese"); if(dlg.open){ dlg.close(); }
+    if(document.body.classList.contains("modo-tese")){ fecharTese(); }
     document.getElementById("liberar").scrollIntoView({behavior: reduz ? "auto" : "smooth"});
     setTimeout(function(){ var n = document.getElementById("fNome"); if(n){ n.focus({preventScroll: true}); } }, reduz ? 0 : 500);
   }
@@ -871,34 +914,56 @@ const ESPACO = {"uf":{
   }
 
   var ABAS_TESE = [["porque", "Por que agora"], ["persona", "Persona"], ["atendimento", "Atendimento"], ["posicionamento", "Posicionamento"], ["anuncio", "Anúncio"]];
-  function abrirTese(slug, id, aba){
-    var A = AREAS_DADOS[slug], t = A.teses.filter(function(x){ return x.id === id; })[0]; if(!t){ return; }
-    teseAtual = t;
-    var box = document.getElementById("teseBox"); box.textContent = "";
-    var cab = el("div", "tese-cab");
-    var x = el("button", "fechar", "×"); x.type = "button"; x.setAttribute("aria-label", "Fechar"); x.addEventListener("click", function(){ document.getElementById("tese").close(); }); cab.appendChild(x);
-    cab.appendChild(el("p", "eyebrow", A.area + " · " + t.posicao + "º lugar · nota " + t.nota + "/" + (t.nota_max || 25)));
-    var h = el("h3", "", t.nome); h.id = "teseNome"; cab.appendChild(h);
-    cab.appendChild(el("p", "res", t.resumo));
-    var kh = el("div", "kpis-h"); (t.kpis || []).forEach(function(k){ var d = el("div"); d.appendChild(el("b", "", k.valor)); d.appendChild(el("span", "", k.rotulo)); d.appendChild(el("em", "", k.tipo)); kh.appendChild(d); }); cab.appendChild(kh);
-    box.appendChild(cab);
-    var sa = el("div", "sub-abas"); sa.setAttribute("role", "tablist");
-    var corpo = el("div", "tese-corpo");
-    ABAS_TESE.forEach(function(a){ var b = el("button", "", (a[0] !== "porque" && !aberta(t) ? "🔒 " : "") + a[1]); b.type = "button"; b.setAttribute("role", "tab"); b.dataset.k = a[0]; b.addEventListener("click", function(){ mostrar(a[0]); }); sa.appendChild(b); });
-    box.appendChild(sa); box.appendChild(corpo);
-    var pe = el("div", "tese-pe"); pe.appendChild(el("p", "", "Quer " + t.nome + " rodando no seu escritório? A gente monta a campanha, o criativo e o atendimento com você."));
-    var bz = el("button", "btn", "Falar com o time da Impacto"); bz.type = "button"; bz.addEventListener("click", function(){ quererFalar(t.nome, "tese_" + A.slug + "_" + t.id); }); pe.appendChild(bz); box.appendChild(pe);
-    function mostrar(k){
-      sa.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.k === k ? "true" : "false"); });
-      corpo.textContent = ""; corpo.scrollTop = 0;
-      if(k !== "porque" && !aberta(t)){ return corpo.appendChild(trancado(t)); }
-      corpo.appendChild(VISTAS[k](t));
-    }
-    var dlg = document.getElementById("tese"); if(!dlg.open){ dlg.showModal(); }
-    mostrar(aba || "porque");
+  var voltarY = 0;
+  function abrirTese(slug, id, aba, semHist){
+    var A = AREAS_DADOS[slug], t = A && A.teses.filter(function(x){ return x.id === id; })[0]; if(!t){ return; }
+    if(!LIBERADO){ irCadastro(); return; }
+    var corpo = document.body;
+    if(!corpo.classList.contains("modo-tese")){ voltarY = scrollY; }
+    teseAtual = t; areaAtual = slug;
+    var pg = document.getElementById("tesePagina"); pg.textContent = "";
+    var w = el("div", "wrap tese-wrap");
+    var volta = el("button", "voltar", "← Voltar para as teses de " + A.area); volta.type = "button"; volta.addEventListener("click", function(){ fecharTese(); }); w.appendChild(volta);
+    var topo = el("header", "tese-topo");
+    topo.appendChild(el("p", "eyebrow", A.area + " · " + t.posicao + "º lugar no ranking · nota " + t.nota + " de " + (t.nota_max || 25)));
+    topo.appendChild(el("h1", "", t.nome));
+    topo.appendChild(el("p", "res", t.resumo));
+    var kh = el("div", "kpis-h"); (t.kpis || []).forEach(function(k){ var d = el("div"); d.appendChild(el("b", "", k.valor)); d.appendChild(el("span", "", k.rotulo)); d.appendChild(el("em", "", k.tipo)); kh.appendChild(d); }); topo.appendChild(kh);
+    w.appendChild(topo);
+    var nav = el("nav", "tese-nav"); nav.setAttribute("aria-label", "Partes da tese");
+    ABAS_TESE.forEach(function(a, n){ var b = el("button", "", a[1]); b.type = "button"; b.addEventListener("click", function(){ var s = document.getElementById("ts-" + a[0]); if(s){ s.scrollIntoView({behavior: reduz ? "auto" : "smooth", block: "start"}); } }); nav.appendChild(b); });
+    w.appendChild(nav);
+    ABAS_TESE.forEach(function(a, n){
+      var s = el("section", "ts-sec"); s.id = "ts-" + a[0];
+      var h = el("h2", ""); h.appendChild(el("span", "ts-n", "0" + (n + 1))); h.appendChild(document.createTextNode(a[1])); s.appendChild(h);
+      s.appendChild(VISTAS[a[0]](t)); w.appendChild(s);
+    });
+    var cta = el("div", "tese-cta");
+    cta.appendChild(el("p", "eyebrow", "Próximo passo"));
+    cta.appendChild(el("h2", "", "Quer " + t.nome + " rodando no seu escritório?"));
+    cta.appendChild(el("p", "", "A gente monta a campanha, o criativo e o atendimento dessa tese com você. Clique e o time da Impacto te chama no WhatsApp."));
+    var bz = el("button", "btn", "Quero essa tese no meu escritório"); bz.type = "button"; bz.addEventListener("click", function(){ quererFalar(t.nome, "tese_" + A.slug + "_" + t.id, bz); }); cta.appendChild(bz);
+    w.appendChild(cta);
+    var lista = A.teses.slice().sort(function(a, b){ return a.posicao - b.posicao; });
+    var k = lista.indexOf(t), prox = lista[k + 1] || lista[0];
+    if(prox && prox !== t){ var pb = el("button", "prox-tese", ""); pb.type = "button"; pb.appendChild(el("span", "", "Próxima tese de " + A.area)); pb.appendChild(el("b", "", prox.posicao + "º · " + prox.nome + " →")); pb.addEventListener("click", function(){ abrirTese(slug, prox.id); }); w.appendChild(pb); }
+    pg.appendChild(w);
+    pg.hidden = false; corpo.classList.add("modo-tese");
+    window.scrollTo(0, 0);
+    if(!semHist){ try{ history.pushState({tese: [slug, t.id]}, "", "#tese-" + slug + "-" + t.id); }catch(e){} }
     evento("plano");
   }
-  function trancado(t){
+  function fecharTese(semHist){
+    var pg = document.getElementById("tesePagina"); if(!document.body.classList.contains("modo-tese")){ return; }
+    document.body.classList.remove("modo-tese"); pg.hidden = true; pg.textContent = "";
+    if(areaAtual){ desenharArea(areaAtual); }
+    if(voltarY > 0){ window.scrollTo(0, voltarY); } else { document.getElementById("areaApp").scrollIntoView({block: "start"}); }
+    if(!semHist && history.state && history.state.tese){ try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){} }
+  }
+  window.addEventListener("popstate", function(e){
+    if(e.state && e.state.tese){ abrirTese(e.state.tese[0], e.state.tese[1], null, true); }
+    else { fecharTese(true); }
+  });  function trancado(t){
     var d = el("div", "trancado"); d.appendChild(el("div", "cad", "🔒"));
     d.appendChild(el("p", "", "Persona, atendimento com mensagem pronta, cinco pautas e o anúncio com copy pronta de " + t.nome + " abrem com um cadastro só. Vale para todas as teses de todas as áreas."));
     var b = el("button", "btn", "Liberar todas as teses"); b.type = "button"; b.addEventListener("click", irCadastro); d.appendChild(b); return d;
@@ -962,14 +1027,14 @@ const ESPACO = {"uf":{
       d.appendChild(inf); return d;
     }
   };
-  var dlgT = document.getElementById("tese");
-  dlgT.addEventListener("click", function(e){ if(e.target === dlgT){ dlgT.close(); } });
+
 
   if(LIBERADO){ liberar(false); }
   // Antes do cadastro, os links do sumário para o conteúdo levam ao cadastro
   document.querySelectorAll(".toc a").forEach(function(a){ a.addEventListener("click", function(e){ var h = a.getAttribute("href"); if(LIBERADO || h === "#hero" || h === "#numeros" || h === "#liberar"){ return; } e.preventDefault(); e.stopImmediatePropagation(); irCadastro(); }, true); });
   var areaQ = (q.get("area") || "").toLowerCase();
   desenharArea(AREAS_DADOS[areaQ] ? areaQ : Object.keys(AREAS_DADOS)[0]);
+  (function(){ var h = location.hash; if(!LIBERADO || h.indexOf("#tese-") !== 0){ return; } Object.keys(AREAS_DADOS).forEach(function(s){ var pre = "#tese-" + s + "-"; if(h.indexOf(pre) === 0){ try{ history.replaceState({tese: [s, h.slice(pre.length)]}, "", h); }catch(e){} abrirTese(s, h.slice(pre.length), null, true); } }); })();
   var form = document.getElementById("form"), comecou = false;
   form.addEventListener("input", function(){ if(!comecou){ comecou = true; evento("comecou"); } });
   form.addEventListener("submit", function(e){
@@ -1037,41 +1102,7 @@ const ESPACO = {"uf":{
   var eAds = document.getElementById("eAds");
   ESPACO.anuncios.forEach(function(a){ var tr = document.createElement("tr"); [a[0], a[1].toLocaleString("pt-BR"), (a[1] / ESPACO.total_oab * 1000).toLocaleString("pt-BR", {maximumFractionDigits: 1})].forEach(function(v){ var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); }); eAds.appendChild(tr); });
 
-  // Quiz com resposta comentada
-  var box = document.getElementById("quizBox"), acertos = 0, feitas = 0;
-  QUIZ.forEach(function(item){
-    var d = document.createElement("div"); d.className = "q";
-    var p = document.createElement("p"); p.innerHTML = "<b></b>"; p.firstChild.textContent = item.p; d.appendChild(p);
-    var ops = document.createElement("div"); ops.className = "ops"; d.appendChild(ops);
-    var fb = document.createElement("p"); fb.className = "fb"; fb.hidden = true; d.appendChild(fb);
-    item.ops.forEach(function(txt, i){
-      var b = document.createElement("button"); b.type = "button"; b.className = "op"; b.textContent = txt;
-      b.addEventListener("click", function(){
-        if(d.dataset.feita){ return; } d.dataset.feita = "1"; feitas++;
-        if(i === item.c){ acertos++; b.classList.add("certa"); fb.textContent = "Isso. " + item.fb; }
-        else { b.classList.add("errada"); ops.children[item.c].classList.add("certa"); fb.textContent = "Não. " + item.fb; }
-        fb.hidden = false;
-        if(feitas === QUIZ.length){ document.getElementById("quizNota").textContent = "Você acertou " + acertos + " de " + QUIZ.length + ". O estudo completo de cada área está logo acima."; window.dataLayer = window.dataLayer || []; window.dataLayer.push({event: "teses_quiz", acertos: acertos}); }
-      });
-      ops.appendChild(b);
-    });
-    box.appendChild(d);
-  });
-
-  // Diagnóstico: Respondi com as UTMs recebidas
-  function irDiagnostico(cta, tese){
-    var p = new URLSearchParams();
-    var tem = false;
-    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){ if(trk[k]){ p.set(k, trk[k]); tem = true; } });
-    if(!tem){ p.set("utm_source", trk.o || "direto"); p.set("utm_medium", "isca"); p.set("utm_campaign", "estudo_teses_2026"); }
-    p.set("origem_conversao", ORIGEM); p.set("cta", cta);
-    if(tese){ p.set("tese", tese); }
-    if(trk.gclid){ p.set("gclid", trk.gclid); } if(trk.fbclid){ p.set("fbclid", trk.fbclid); }
-    evento("diagnostico");
-    var url = "https://form.respondi.app/2cNYE9AQ?" + p.toString();
-    setTimeout(function(){ location.href = url; }, 120);
-  }
-  document.getElementById("ctaDiag").addEventListener("click", function(e){ e.preventDefault(); quererFalar("o estudo de teses", "fim_estudo_teses"); });
+  var ctaD = document.getElementById("ctaDiag"); ctaD.addEventListener("click", function(e){ e.preventDefault(); quererFalar("o estudo de teses", "fim_estudo_teses", ctaD); });
   // Barra de progresso, entrada suave, sumário com destaque e menu no celular
   var pbar = document.getElementById("pbar");
   function onScroll(){ var d = document.documentElement, max = d.scrollHeight - innerHeight; pbar.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + "%"; }
@@ -1085,7 +1116,6 @@ const ESPACO = {"uf":{
   document.getElementById("tocToggle").addEventListener("click", function(){ toc.classList.add("open"); });
   document.getElementById("tocClose").addEventListener("click", function(){ toc.classList.remove("open"); });
 })();
-
 function playVid(el, id){
   var f = document.createElement("iframe");
   f.setAttribute("src", "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0");
