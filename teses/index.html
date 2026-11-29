@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Estudo de teses por área do direito 2026 | Samurai do Jurídico</title>
+<meta name="description" content="Quantas ações de cada tese entraram na Justiça em 2025, quais são as mais urgentes em cada área, quem é o cliente, como atender, como se posicionar e que anúncio traz ele.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050506">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700;1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#050506; --card:#0d0d10; --card2:#15151a; --txt:#f6f3ee; --muted:#bcb8b2; --dim:#7f7c77;
+  --red:#ef2727; --red2:#ff5d5d; --redbg:rgba(239,39,39,.08); --redbd:rgba(239,39,39,.32);
+  --cta:#14a44d; --cta2:#1cc25c; --ok:#4ade80; --bd:rgba(255,255,255,.07); --bd2:rgba(255,255,255,.14); --r:20px; --rs:12px; }
+* { box-sizing:border-box; margin:0; padding:0; }
+[hidden] { display:none !important; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--muted); font-family:'Inter Tight',-apple-system,BlinkMacSystemFont,sans-serif; font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+body::before { content:""; position:absolute; inset:0 0 auto 0; height:900px; pointer-events:none; z-index:0;
+  background:radial-gradient(700px 420px at 82% 4%, rgba(239,39,39,.20), transparent 70%), radial-gradient(520px 380px at 4% 30%, rgba(239,39,39,.07), transparent 70%); }
+main { position:relative; z-index:1; max-width:980px; margin:0 auto; padding:34px 16px 120px; display:flex; flex-direction:column; gap:72px; }
+section { display:flex; flex-direction:column; gap:20px; }
+.marca { display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--txt); }
+.marca i { width:9px; height:9px; border-radius:50%; background:var(--red); box-shadow:0 0 0 5px rgba(239,39,39,.18); }
+.etq { align-self:flex-start; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--red2); background:var(--redbg); border:1px solid var(--redbd); border-radius:999px; padding:6px 14px; }
+h1 { font-weight:900; color:var(--txt); font-size:clamp(38px,7vw,70px); line-height:1.02; letter-spacing:-.03em; text-wrap:balance; }
+h1 em, h2 em { font-family:'Playfair Display',serif; font-style:italic; color:var(--red2); font-weight:900; }
+h2 { font-weight:900; color:var(--txt); font-size:clamp(28px,4.6vw,42px); line-height:1.1; letter-spacing:-.02em; text-wrap:balance; }
+h3 { color:var(--txt); font-size:20px; font-weight:800; line-height:1.3; }
+p b, li b, td b { color:var(--txt); }
+.sub { font-size:19px; max-width:60ch; }
+.nota { font-size:13.5px; color:var(--dim); }
+.botao { display:inline-flex; align-items:center; justify-content:center; text-align:center; gap:10px; font-family:inherit; font-weight:800; font-size:16px; color:#fff; background:linear-gradient(180deg,var(--cta2),var(--cta)); border:0; border-radius:var(--rs); padding:15px 24px; cursor:pointer; text-decoration:none; box-shadow:0 10px 30px -12px rgba(28,194,92,.7); transition:transform .15s, filter .15s; }
+.botao:hover { transform:translateY(-2px); filter:brightness(1.07); }
+.botao:disabled { opacity:.6; cursor:wait; transform:none; }
+.botao.grande { font-size:18px; padding:19px 28px; width:100%; }
+.botao.sec { background:var(--card2); border:1px solid var(--bd2); box-shadow:none; }
+.botao:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid var(--ok); outline-offset:3px; }
+.cartao { background:linear-gradient(180deg,#111115,var(--card)); border:1px solid var(--bd); border-radius:var(--r); padding:24px; display:flex; flex-direction:column; gap:12px; }
+.cartao.verm { border-color:var(--redbd); background:linear-gradient(180deg,rgba(239,39,39,.12),rgba(239,39,39,.03)); }
+
+/* Números do Brasil */
+.numeros { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
+.num { background:var(--card); border:1px solid var(--bd); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:6px; }
+.num b { font-size:34px; font-weight:900; color:var(--txt); letter-spacing:-.02em; line-height:1.05; }
+.num span { font-size:14.5px; }
+.num small { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--dim); letter-spacing:.04em; }
+
+/* Áreas */
+.areas { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
+.area { font-family:inherit; text-align:left; background:var(--card); border:1px solid var(--bd2); border-radius:16px; padding:16px; color:var(--txt); font-weight:800; font-size:17px; cursor:pointer; display:flex; flex-direction:column; gap:4px; transition:border-color .15s, transform .15s; }
+.area small { font-weight:500; font-size:13px; color:var(--dim); }
+.area:hover { border-color:var(--redbd); transform:translateY(-2px); }
+.area[aria-pressed="true"] { border-color:var(--red); background:linear-gradient(180deg,rgba(239,39,39,.16),rgba(239,39,39,.04)); }
+
+/* Conteúdo da ficha */
+html { overflow-x:clip; }
+.ficha { display:flex; flex-direction:column; gap:14px; min-width:0; }
+.ficha > * { max-width:100%; min-width:0; }
+.ficha p, .ficha li, .ficha code, .ficha blockquote, .ficha h2, .ficha h3, .ficha h4 { overflow-wrap:anywhere; }
+.ficha h2 { font-size:clamp(24px,3.6vw,32px); margin-top:26px; }
+.ficha h3 { margin-top:18px; }
+.ficha h4 { color:var(--txt); font-size:17px; margin-top:10px; }
+.ficha ul, .ficha ol { padding-left:22px; display:flex; flex-direction:column; gap:6px; }
+.ficha blockquote { border-left:3px solid var(--red); padding:6px 0 6px 16px; color:var(--txt); }
+.ficha code { font-family:'JetBrains Mono',monospace; font-size:.88em; background:var(--card2); padding:1px 6px; border-radius:6px; }
+.ficha a { color:var(--red2); word-break:break-word; }
+.tabela { overflow-x:auto; border:1px solid var(--bd); border-radius:14px; -webkit-overflow-scrolling:touch; }
+.tabela table { border-collapse:collapse; width:100%; min-width:560px; font-size:14.5px; }
+.tabela th, .tabela td { padding:10px 12px; border-bottom:1px solid var(--bd); text-align:left; vertical-align:top; }
+.tabela th { color:var(--txt); background:var(--card2); font-weight:800; }
+.corte { position:relative; max-height:520px; overflow:hidden; }
+.corte::after { content:""; position:absolute; inset:auto 0 0 0; height:220px; background:linear-gradient(180deg,transparent,var(--bg)); }
+
+/* Portão */
+form { display:flex; flex-direction:column; gap:12px; }
+label { font-size:14px; font-weight:700; color:var(--txt); display:flex; flex-direction:column; gap:6px; }
+input, select { font-family:inherit; font-size:16px; color:var(--txt); background:#0a0a0d; border:1px solid var(--bd2); border-radius:10px; padding:13px 14px; }
+.duo { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+.erro { color:var(--red2); font-weight:700; font-size:14.5px; }
+.isca { position:absolute; left:-9999px; }
+
+/* Esqueleto de carregamento */
+.sk { display:flex; flex-direction:column; gap:12px; }
+.sk i { display:block; height:16px; border-radius:8px; background:linear-gradient(90deg,#141418,#1f1f25,#141418); background-size:200% 100%; animation:brilho 1.2s infinite; }
+.sk i.t { height:30px; width:60%; } .sk i.m { width:85%; } .sk i.b { height:120px; }
+@keyframes brilho { to { background-position:-200% 0; } }
+.entra { animation:entra .45s ease both; }
+@keyframes entra { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+.fixo { position:fixed; left:0; right:0; bottom:0; z-index:5; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(180deg,transparent,rgba(5,5,6,.96) 35%); display:flex; justify-content:center; }
+.fixo .botao { max-width:560px; width:100%; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+@media print { body::before, .fixo, #portao, .naoimprime { display:none !important; } body { background:#fff; color:#111; } .ficha h2, .ficha h3, h1, h2 { color:#111; } .corte { max-height:none; } .corte::after { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="entra">
+    <div class="marca"><i></i>Samurai do Jurídico <span style="color:var(--dim);font-weight:600">| Impacto Marketing Jurídico</span></div>
+    <span class="etq">Estudo 2026 · dados do CNJ, TST, INSS e OAB</span>
+    <h1>As teses que mais entram na Justiça, <em>área por área</em>, e como trazer esse cliente</h1>
+    <p class="sub">Quantas ações de cada tese foram protocoladas no Brasil em 2025, quais são as mais urgentes em cada área, quem é o cliente de cada uma, como atender sem perder o lead, como se posicionar e que anúncio traz essa pessoa. Desenvolvido com os escritórios que a gente acompanha: são <b>207 escritórios ativos</b> e a base inteira das nossas rodadas de tráfego.</p>
+    <a class="botao grande" href="#areas" data-ev="comecou">Escolher a minha área</a>
+  </section>
+
+  <section>
+    <span class="etq">O Brasil em números</span>
+    <h2>Demanda tem. <em>O que falta</em> é o cliente chegar em você.</h2>
+    <div class="numeros">
+      <div class="num"><b>40,9 mi</b><span>processos iniciados em 2025, recorde da série</span><small>CNJ, Justiça em Números 2026</small></div>
+      <div class="num"><b>883 mil</b><span>ações de BPC/LOAS por deficiência em 2025</span><small>Painel de Estatísticas do CNJ</small></div>
+      <div class="num"><b>76,1%</b><span>dos auxílios-acidente acidentários do INSS saíram por decisão judicial</span><small>BEPS set/2026, quadro 12</small></div>
+      <div class="num"><b>R$ 50,6 bi</b><span>pagos aos trabalhadores pela Justiça do Trabalho em 2025</span><small>TST, Relatório Geral 2025</small></div>
+      <div class="num"><b>456 mil</b><span>pedidos de rescisão indireta nas varas do trabalho em 2025</span><small>TST, assuntos mais recorrentes</small></div>
+      <div class="num"><b>741 mil</b><span>ações sobre empréstimo consignado em 2025</span><small>Painel de Estatísticas do CNJ</small></div>
+    </div>
+    <p class="nota">Um mesmo processo pode ter mais de um assunto no painel do CNJ, por isso os números não se somam. Cada número tem fonte e ano no estudo completo.</p>
+  </section>
+
+  <section id="areas">
+    <span class="etq">Escolha a área</span>
+    <h2>Seis áreas, <em>cada tese</em> com nota de urgência</h2>
+    <p>Cada área traz o ranking das teses por demanda, chance de êxito, honorário, facilidade no digital e velocidade até o honorário. Depois, tese por tese: persona, atendimento, posicionamento e anúncio com copy pronta.</p>
+    <div class="areas" id="listaAreas"></div>
+  </section>
+
+  <section id="ficha" hidden>
+    <div id="previa" class="ficha"></div>
+    <div id="portao" class="cartao verm" hidden>
+      <span class="etq">Estudo completo, grátis</span>
+      <h2>Libere as teses <em>uma a uma</em></h2>
+      <p>Persona, roteiro de atendimento, primeira resposta pronta para copiar, cinco pautas de conteúdo e o anúncio com duas copies para cada tese. Vale para as seis áreas e vem com o PDF completo.</p>
+      <form id="form" novalidate>
+        <div class="duo">
+          <label>Seu nome<input id="fNome" autocomplete="name" required maxlength="120"></label>
+          <label>WhatsApp com DDD<input id="fZap" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="(11) 90000-0000"></label>
+        </div>
+        <div class="duo">
+          <label>Área principal<select id="fArea"><option>Previdenciário</option><option>Trabalhista</option><option>Bancário</option><option>Família</option><option>Criminal</option><option>Saúde</option><option>Consumidor</option><option>Cível</option><option>Tributário</option><option>Empresarial</option><option>Imobiliário</option><option>Outra</option></select></label>
+          <label>Tamanho do escritório<select id="fTam"><option>Só eu</option><option>2 a 5 pessoas</option><option>6 a 15 pessoas</option><option>Mais de 15 pessoas</option></select></label>
+        </div>
+        <input class="isca" id="fSite" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="botao grande" id="fBotao" type="submit">Liberar o estudo completo</button>
+        <p class="erro" id="fErro" hidden></p>
+        <p class="nota">Sem spam. O estudo abre aqui na hora.</p>
+      </form>
+    </div>
+    <div id="completo" class="ficha" hidden></div>
+    <div id="fim" class="cartao" hidden>
+      <span class="etq">Próximo passo</span>
+      <h2>Quer isso <em>rodando</em> no seu escritório?</h2>
+      <p>A Impacto monta e opera o tráfego dessas teses para 207 escritórios. Responda o diagnóstico e a gente te mostra o que dá para fazer no seu caso.</p>
+      <a class="botao grande" id="ctaDiag" href="https://form.respondi.app/2cNYE9AQ" target="_blank" rel="noopener" data-ev="diagnostico">Fazer o diagnóstico do meu escritório</a>
+      <a class="botao sec" href="estudo.pdf" target="_blank" rel="noopener" data-ev="pdf">Baixar o estudo completo em PDF</a>
+    </div>
+  </section>
+
+  <section class="naoimprime">
+    <p class="nota">Fontes: Justiça em Números 2026 e Painel de Estatísticas do CNJ; TST (assuntos mais recorrentes e Relatório Geral 2025); Boletim Estatístico da Previdência Social, set/2026; Tabela de Honorários da OAB/SP 2026; Lei 8.213/1991. Números de carteira: Impacto Hub, escritórios que a gente acompanha. Material informativo; o advogado decide como aplicar na publicidade dele.</p>
+  </section>
+</main>
+<div class="fixo naoimprime" id="fixo" hidden><a class="botao" href="#portao">Liberar o estudo completo</a></div>
+
+<script>
+const CONFIG = {
+  edge: 'https://xiwjtgyidguhvwpveokz.supabase.co/functions/v1/iscas',
+  isca: 'teses',
+  origem: 'isca_teses_por_area',
+};
+const $ = s => document.querySelector(s);
+const QS = new URLSearchParams(location.search);
+const ORIGEM = (QS.get('o') || QS.get('utm_source') || 'direto').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,80) || 'direto';
+const ENSAIO = ORIGEM === 'teste-publicacao' && QS.get('ensaio') === '1';
+const VISITANTE = (() => { try { let v = localStorage.getItem('iscas_visitante'); if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).slice(0,36); localStorage.setItem('iscas_visitante', v); } return v; } catch (e) { return ''; } })();
+let liberado = false; try { liberado = localStorage.getItem('teses_liberado') === '1'; } catch (e) {}
+const cache = {};
+let atual = null;
+
+function evento(nome) {
+  if (ENSAIO) return;
+  try { fetch(CONFIG.edge, { method:'POST', keepalive:true, headers:{'Content-Type':'application/json'}, body: JSON.stringify({ acao:'evento', isca:CONFIG.isca, publico:'aberto', evento:nome, visitante:VISITANTE, origem:ORIGEM }) }); } catch (e) {}
+}
+document.addEventListener('click', e => { const a = e.target.closest('[data-ev]'); if (a) evento(a.dataset.ev); });
+
+const AREAS = [
+  ['previdenciario','Previdenciário','Auxílio-acidente, BPC, maternidade'],
+  ['trabalhista','Trabalhista','Rescisão indireta, verbas, acidente'],
+  ['bancario','Bancário','Consignado, superendividamento, Pix'],
+  ['familia','Família','Divórcio, guarda, pensão'],
+  ['criminal','Criminal','Flagrante, tráfico, violência doméstica'],
+  ['saude','Saúde','Plano negou, medicamento, TEA'],
+];
+$('#listaAreas').innerHTML = AREAS.map(a => '<button class="area" type="button" aria-pressed="false" data-area="'+a[0]+'">'+a[1]+'<small>'+a[2]+'</small></button>').join('');
+document.querySelectorAll('.area').forEach(b => b.addEventListener('click', () => abrir(b.dataset.area, true)));
+
+function esqueleto(el) { el.innerHTML = '<div class="sk"><i class="t"></i><i class="m"></i><i></i><i class="b"></i><i class="m"></i><i></i></div>'; }
+
+async function abrir(slug, rolar) {
+  atual = slug;
+  document.querySelectorAll('.area').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.area === slug)));
+  $('#ficha').hidden = false;
+  const previa = $('#previa'); esqueleto(previa); $('#completo').hidden = true;
+  if (rolar) $('#ficha').scrollIntoView({ block:'start' });
+  try { history.replaceState(null, '', '#' + slug); } catch (e) {}
+  evento('comecou');
+  try {
+    if (!cache[slug]) { const r = await fetch('dados/' + slug + '.json', { cache:'no-cache' }); if (!r.ok) throw 0; cache[slug] = await r.json(); }
+  } catch (e) { previa.innerHTML = '<p class="erro">Não consegui carregar agora. Atualize a página.</p>'; return; }
+  if (atual !== slug) return;
+  const d = cache[slug];
+  previa.innerHTML = '<span class="etq">' + d.nome + '</span><h2>' + d.titulo + '</h2>' + d.previa;
+  previa.classList.remove('entra'); void previa.offsetWidth; previa.classList.add('entra');
+  mostrarCompleto();
+}
+
+function mostrarCompleto() {
+  const d = cache[atual]; if (!d) return;
+  $('#portao').hidden = liberado; $('#fixo').hidden = liberado;
+  $('#fim').hidden = !liberado;
+  const c = $('#completo');
+  if (liberado) { c.innerHTML = d.completo; c.classList.remove('corte'); c.hidden = false; }
+  else { c.innerHTML = d.completo.slice(0, 6000); c.classList.add('corte'); c.hidden = false; c.after($('#portao')); }
+}
+
+function zapOk(v) { let d = String(v).replace(/\D/g,''); if (d.startsWith('55') && (d.length === 12 || d.length === 13)) d = d.slice(2); return d.length === 10 || d.length === 11; }
+
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const erro = $('#fErro'); erro.hidden = true;
+  const nome = $('#fNome').value.trim(), zap = $('#fZap').value.trim();
+  if (nome.length < 2) { erro.textContent = 'Escreva o seu nome.'; erro.hidden = false; return; }
+  if (!zapOk(zap)) { erro.textContent = 'Confira o WhatsApp: precisa do DDD e do número.'; erro.hidden = false; return; }
+  const bt = $('#fBotao'); bt.disabled = true; bt.textContent = 'Liberando...';
+  const utm = {}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k => { if (QS.get(k)) utm[k] = QS.get(k); });
+  try {
+    if (!ENSAIO) {
+      const ctl = 'AbortController' in window ? new AbortController() : null; const tm = ctl ? setTimeout(() => ctl.abort(), 8000) : 0;
+      const r = await fetch(CONFIG.edge, { method:'POST', signal: ctl ? ctl.signal : undefined, headers:{'Content-Type':'application/json'}, body: JSON.stringify({ acao:'lead', isca:CONFIG.isca, publico:'aberto', nome, whatsapp:zap, area:$('#fArea').value, tamanho:$('#fTam').value, visitante:VISITANTE, origem:ORIGEM, utm, resumo:{ area_aberta: atual }, site:$('#fSite').value }) });
+      clearTimeout(tm);
+      if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.erro || 'Não consegui liberar agora. Tente de novo.'); }
+    }
+    liberado = true; try { localStorage.setItem('teses_liberado', '1'); } catch (e) {}
+    mostrarCompleto();
+    $('#completo').scrollIntoView({ block:'start' });
+  } catch (err) { erro.textContent = err.message || 'Não consegui liberar agora. Tente de novo.'; erro.hidden = false; }
+  bt.disabled = false; bt.textContent = 'Liberar o estudo completo';
+});
+
+// O diagnóstico leva as UTMs de quem chegou e marca a origem, como nas outras iscas.
+(() => { const a = $('#ctaDiag'); const u = new URL(a.href); ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k => { if (QS.get(k)) u.searchParams.set(k, QS.get(k)); }); if (!u.searchParams.get('utm_source')) u.searchParams.set('utm_source', ORIGEM); u.searchParams.set('origem_conversao', CONFIG.origem); u.searchParams.set('cta', 'fim_estudo_teses'); a.href = u.toString(); })();
+
+evento('visita');
+const inicial = location.hash.slice(1);
+if (AREAS.some(a => a[0] === inicial)) abrir(inicial, true);
+</script>
+</body>
+</html>

@@ -85,6 +85,8 @@ COPY lives/ ./lives/
 COPY cohort/ ./cohort/
 # Painel das iscas (26/11/2026): leads e funil do Plano 2027 e do Raio-X. Lê a edge iscas.
 COPY iscas/ ./iscas/
+# Estudo de teses por área do direito (isca, 29/11/2026): sem este COPY a /teses/ não sobe.
+COPY teses/ ./teses/
 
 # O navegador guardava a página antiga e o Samurai via versão velha (22/11/2026).
 # Manda o navegador conferir com o servidor a cada visita; se nada mudou, a resposta é curta (304).
