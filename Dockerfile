@@ -39,8 +39,6 @@ COPY black/ ./black/
 # O funil em si mora dentro de prev/, então já sobe no COPY prev/ lá em cima.
 COPY diagnostico/ ./diagnostico/
 
-# Proposta de consultoria (Samurai Lab) para o Jardson
-COPY jardson/ ./jardson/
 
 # Imagens (prints reais do guia de instalação)
 COPY img/ ./img/
