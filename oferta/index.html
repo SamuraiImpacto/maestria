@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaestrIA: você só revisa</title>
+<meta name="description" content="A MaestrIA se instala dentro do Claude que você já assina: petição no seu timbrado, cálculo com memória aberta, jurisprudência conferida na fonte e conteúdo com a sua voz. Teste 7 dias grátis na sua área; depois, área + Marketing por R$ 997, com 12 meses de acesso.">
+<meta property="og:title" content="MaestrIA: você só revisa">
+<meta property="og:description" content="Petição, cálculo e o post do escritório pelo Claude, com a sua voz. Teste 7 dias grátis na sua área.">
+<meta property="og:image" content="https://maestria.samurailab.com.br/teste/vsl-capa.jpg">
+<meta property="og:url" content="https://maestria.samurailab.com.br/oferta/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,800;1,600&display=swap" rel="stylesheet">
+<script src="/js/pixel.js" async></script>
+<style>
+  :root{
+    --bg:#050505;--panel:#0d0d0d;--panel-2:#151515;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16);
+    --txt:#fff;--muted:rgba(255,255,255,.66);--muted-2:rgba(255,255,255,.44);
+    --red:#ef2727;--red-ink:#ff5757;--red-soft:rgba(239,39,39,.14);--green:#4ade80;--sel:#3b82f6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--txt);font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(48% 38% at 82% 8%,rgba(239,39,39,.17),transparent 70%),radial-gradient(38% 32% at 8% 0%,rgba(255,255,255,.05),transparent 70%)}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* topo */
+  .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .logo{font-family:'Playfair Display',serif;font-weight:800;font-size:24px;letter-spacing:-.01em;text-decoration:none}
+  .logo b{color:var(--red)}
+  .top small{font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--muted-2);text-transform:uppercase}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr;gap:34px;padding:18px 0 40px;text-align:center}
+  .pill{display:inline-flex;align-items:center;gap:9px;margin:0 auto;padding:8px 15px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);font-size:11.5px;letter-spacing:.14em;font-weight:700;color:rgba(255,255,255,.82);text-transform:uppercase}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:pisca 1.4s infinite}
+  @keyframes pisca{50%{opacity:.3}}
+  h1{font-size:clamp(34px,6vw,66px);line-height:1.02;letter-spacing:-.045em;font-weight:600;margin:20px auto 0;max-width:17ch}
+  h1 b{font-weight:800}
+  .sel{position:relative;display:inline-block;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;padding:0 .14em;margin:0 .03em;border:1.5px solid var(--sel);background:rgba(59,130,246,.13);letter-spacing:-.01em}
+  .sel i{position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid var(--sel)}
+  .sel .a{left:-5px;top:-5px}.sel .b{right:-5px;bottom:-5px}
+  .sub{font-size:clamp(16px,1.6vw,18px);color:var(--muted);max-width:60ch;margin:18px auto 0}
+
+  /* player */
+  .player{position:relative;width:100%;max-width:880px;margin:0 auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid var(--line-2);background:#111;box-shadow:0 40px 100px -30px rgba(239,39,39,.45),0 0 0 6px rgba(255,255,255,.03)}
+  .player video{width:100%;height:100%;object-fit:cover;display:block;background:#111}
+  .skeleton{position:absolute;inset:0;background:linear-gradient(100deg,#111 30%,#1b1b1b 50%,#111 70%);background-size:300% 100%;animation:brilho 1.4s linear infinite}
+  @keyframes brilho{to{background-position:-100% 0}}
+  .ouvir{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 26px;border-radius:22px;background:rgba(18,18,20,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line-2);color:#fff;cursor:pointer;font:inherit;animation:pulso 2.2s infinite}
+  .ouvir svg{width:34px;height:34px}
+  .ouvir b{font-size:17px}
+  .ouvir span{font-size:12px;color:var(--muted)}
+  @keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.25)}50%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+  .barra{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.12)}
+  .barra i{display:block;height:100%;width:0;background:var(--red);transition:width .25s linear}
+
+  /* trava */
+  .trava{max-width:640px;margin:26px auto 0;padding:22px 24px;border:1px dashed var(--line-2);border-radius:18px;background:rgba(255,255,255,.02);text-align:center}
+  .trava .cad{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--red-soft);color:var(--red-ink);margin-bottom:10px}
+  .trava .cad svg{width:20px;height:20px}
+  .trava h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .trava p{color:var(--muted);font-size:15px;margin-top:6px}
+  .trava .falta{margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red-ink)}
+  .trava .ja{margin-top:12px;font-size:13px;color:var(--muted-2)}
+  .trava .ja button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+
+  /* seções */
+  section{position:relative;z-index:1;padding:64px 0}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.16em;font-weight:800;text-transform:uppercase;color:var(--red-ink)}
+  h2.sec{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.035em;font-weight:700;margin-top:12px}
+  h2.sec .red{color:var(--red)}
+  .lead{color:var(--muted);font-size:17px;max-width:62ch;margin-top:12px}
+  .centro{text-align:center}.centro .lead{margin-left:auto;margin-right:auto}
+
+  /* quiz */
+  .quiz{max-width:640px;margin:28px auto 0;padding:28px;border:1px solid var(--line-2);border-radius:22px;background:var(--panel)}
+  .q-prog{height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+  .q-prog i{display:block;height:100%;width:0;background:var(--red);transition:width .35s ease}
+  .q-num{margin-top:18px;font-size:12px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--muted-2)}
+  .q-txt{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+  .q-ops{display:grid;gap:10px;margin-top:18px}
+  .q-ops button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--line-2);background:var(--panel-2);color:#fff;font:inherit;font-size:16px;font-weight:500;text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+  .q-ops button:hover,.q-ops button:focus-visible{border-color:var(--red);background:#1b1111;outline:none}
+  .q-ops button:active{transform:scale(.99)}
+  .q-ops button span{color:var(--muted-2)}
+  .montando{padding:34px 0 18px;text-align:center;color:var(--muted)}
+  .montando i{display:inline-block;width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--red);animation:gira .8s linear infinite;margin-bottom:12px}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .q-pular{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted-2);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+
+  /* resultado */
+  .res{max-width:720px;margin:28px auto 0;padding:30px;border-radius:22px;border:1px solid rgba(239,39,39,.35);background:linear-gradient(180deg,rgba(239,39,39,.09),rgba(239,39,39,.02));text-align:center}
+  .res .num{font-size:clamp(54px,9vw,84px);font-weight:800;letter-spacing:-.05em;line-height:1}
+  .res .num small{font-size:.32em;font-weight:700;letter-spacing:-.01em;color:var(--muted)}
+  .res p{color:var(--muted);margin-top:12px;font-size:16.5px}
+  .res p b{color:#fff}
+  .res .nota{font-size:12.5px;color:var(--muted-2);margin-top:14px}
+
+  /* oferta */
+  .oferta{max-width:760px;margin:30px auto 0;border:1px solid var(--line-2);border-radius:26px;background:var(--panel);overflow:hidden}
+  .areas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:20px 20px 18px;border-bottom:1px solid var(--line)}
+  .areas button{padding:9px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+  .areas button[aria-checked="true"]{color:#fff;border-color:var(--red);background:rgba(239,39,39,.14)}
+  .passos{display:grid;gap:12px;margin-bottom:4px}
+  .passos div{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--muted)}
+  .passos b{color:#fff}
+  .passos i{flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red-soft);color:var(--red-ink);font-style:normal;font-weight:800;font-size:13px}
+  .ancora{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+  .ja-compro{display:inline-block;margin-top:16px;padding:12px 18px;border-radius:12px;border:1px solid var(--line-2);color:#fff;font-weight:700;text-decoration:none}
+  .ja-compro:hover{border-color:var(--red)}
+  .q-ops.grade{grid-template-columns:1fr 1fr}
+  .of-corpo{padding:30px}
+  .ancora{display:grid;gap:10px}
+  .ancora div{display:flex;justify-content:space-between;gap:14px;padding-bottom:10px;border-bottom:1px dashed var(--line);font-size:15.5px;color:var(--muted)}
+  .ancora div b{color:#fff;font-weight:600;white-space:nowrap;text-decoration:line-through;text-decoration-color:rgba(239,39,39,.7)}
+  .ancora div span{flex:1 1 auto}
+  .ancora div b{flex:0 0 auto}
+  #ancHoras b{text-decoration:none;color:var(--red-ink)}
+  .preco{text-align:center;margin-top:24px}
+  .preco .de{color:var(--muted-2);font-size:15px}
+  .preco .val{font-size:clamp(56px,10vw,88px);font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:6px}
+  .preco .val small{font-size:.34em;vertical-align:.95em;margin-right:4px}
+  .preco .par{color:var(--muted);margin-top:6px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;padding:19px 22px;border-radius:16px;background:var(--red);color:#fff;font-weight:800;font-size:18px;text-align:center;text-decoration:none;box-shadow:0 18px 40px -16px rgba(239,39,39,.8);transition:transform .15s,background .2s}
+  .btn:hover{background:#ff3636;transform:translateY(-1px)}
+  .selos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:14px;font-size:13px;color:var(--muted-2)}
+  .selos span::before{content:"✓ ";color:var(--green);font-weight:800}
+  .incl{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+  .incl h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink);margin-bottom:10px}
+  .incl ul{list-style:none;display:grid;gap:9px}
+  .incl li{font-size:14.5px;color:var(--muted);padding-left:22px;position:relative}
+  .incl li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+  .incl li b{color:#fff;font-weight:600}
+  .aviso-claude{max-width:760px;margin:16px auto 0;padding:16px 20px;border-radius:14px;border:1px solid rgba(59,130,246,.35);background:rgba(59,130,246,.08);font-size:14.5px;color:var(--muted)}
+  .aviso-claude b{color:#fff}
+  .outra{max-width:640px;margin:22px auto 0;padding:20px 22px;border-radius:16px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--muted);text-align:center}
+  .outra a{color:var(--red-ink);font-weight:700}
+
+  /* garantia e faq */
+  .gar{max-width:760px;margin:0 auto;display:flex;gap:22px;align-items:center;padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+  .gar .selo{flex:0 0 auto;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--red);text-align:center;line-height:1}
+  .gar .selo b{display:block;font-size:30px}
+  .gar .selo span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .gar h3{font-size:19px}
+  .gar p{color:var(--muted);margin-top:6px;font-size:15px}
+  .faqs{max-width:760px;margin:26px auto 0;display:grid;gap:10px}
+  details{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:0 18px}
+  summary{cursor:pointer;list-style:none;padding:17px 0;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--red-ink);font-weight:800;font-size:20px;line-height:1}
+  details[open] summary::after{content:"−"}
+  details div{padding:0 0 18px;color:var(--muted);font-size:15px}
+  footer{position:relative;z-index:1;padding:40px 0 110px;text-align:center;color:var(--muted-2);font-size:13px}
+  footer a{color:var(--muted)}
+
+  /* ilha flutuante */
+  .ilha{position:fixed;left:50%;bottom:18px;z-index:20;transform:translate(-50%,140%);display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(14,14,16,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line-2);box-shadow:0 20px 50px -20px #000;transition:transform .45s cubic-bezier(.2,1.2,.5,1);white-space:nowrap}
+  .ilha.on{transform:translate(-50%,0)}
+  .ilha span{font-size:14px;color:var(--muted)}
+  .ilha span b{color:#fff}
+  .ilha a{padding:10px 16px;border-radius:999px;background:var(--red);color:#fff;font-weight:800;font-size:14px;text-decoration:none}
+
+  /* entrada suave */
+  .rvl{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .rvl.on{opacity:1;transform:none}
+  .abre{animation:abre .6s ease both}
+  @keyframes abre{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+  @media (max-width:700px){
+    .top small{display:none}
+    .player{border-radius:16px}
+    .ouvir{flex-direction:row;gap:8px;padding:10px 16px;border-radius:999px}
+    .ouvir svg{width:22px;height:22px}
+    .ouvir b{font-size:14px}
+    .ouvir span{display:none}
+    .quiz,.res,.of-corpo{padding:22px 18px}
+    .incl{grid-template-columns:1fr}
+    .gar{flex-direction:column;text-align:center}
+    .ilha span{display:none}
+    .ilha{padding:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .rvl{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/">Maestr<b>IA</b></a>
+    <small>Roda dentro do Claude que você já assina</small>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <span class="pill"><i aria-hidden="true"></i>MaestrIA · 7 dias grátis na sua área</span>
+        <h1>Você só <span class="sel"><i class="a"></i><i class="b"></i>revisa</span>. <b>O Claude faz a petição, o cálculo e o post.</b></h1>
+        <p class="sub">A MaestrIA se instala dentro do Claude e passa a trabalhar como alguém do seu escritório: petição no seu timbrado, cálculo com memória aberta, jurisprudência conferida na fonte e conteúdo com a sua voz.</p>
+      </div>
+
+      <div>
+        <div class="player" id="player">
+          <div class="skeleton" id="skeleton" aria-hidden="true"></div>
+          <video id="vsl" src="/teste/vsl-maestria.mp4" poster="/teste/vsl-capa.jpg" autoplay muted playsinline preload="metadata"></video>
+          <button class="ouvir" id="ouvir" type="button" aria-label="Ativar o som e assistir do começo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>
+            <b>Toque para ouvir</b>
+            <span>o vídeo começa do início</span>
+          </button>
+          <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+        </div>
+
+        <div class="trava" id="trava" role="status" aria-live="polite">
+          <span class="cad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>
+          <h2>O resto da página está trancado</h2>
+          <p>Assista o vídeo até o fim. Quando ele acabar, abre um diagnóstico de 5 perguntas e o seu teste grátis.</p>
+          <div class="falta" id="falta">Libera no fim do vídeo</div>
+          <p class="ja">Já assistiu? <button type="button" id="jaVi">Abrir a página</button></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- tudo daqui para baixo só aparece depois do vídeo -->
+    <div id="liberado" hidden>
+
+      <section id="diagnostico" style="padding-top:20px">
+        <div class="centro">
+          <span class="kicker">Diagnóstico rápido</span>
+          <h2 class="sec">Quanto do seu tempo vai para o <span class="red">trabalho mecânico</span>?</h2>
+          <p class="lead">5 perguntas. No fim, a conta das horas e o teste grátis já na sua área.</p>
+        </div>
+        <div class="quiz" id="quiz">
+          <div class="q-prog" aria-hidden="true"><i id="qProg"></i></div>
+          <div id="qCorpo"></div>
+        </div>
+        <button class="q-pular" type="button" id="pular">Pular o diagnóstico e escolher a área</button>
+        <div class="res" id="res" hidden></div>
+      </section>
+
+      <section id="planos" style="padding-top:10px">
+        <div class="centro rvl">
+          <span class="kicker">Escolha a sua área</span>
+          <h2 class="sec">Teste <span class="red">7 dias grátis</span>. Depois, R$ 997 por 12 meses.</h2>
+          <p class="lead">Instale, rode um caso de verdade seu e só então decida. Se ficar, é a sua área + Marketing, com todas as atualizações do período e licença no seu CPF.</p>
+        </div>
+
+        <div class="oferta rvl">
+          <div class="areas" role="radiogroup" aria-label="Escolha a sua área" id="areas"></div>
+          <div class="of-corpo">
+            <div class="passos">
+              <div><i>1</i><span><b>Teste 7 dias grátis</b> na sua área, sem cartão. Os 7 dias só contam a partir da instalação.</span></div>
+              <div><i>2</i><span><b>Gostou?</b> Fica com a área + Marketing por R$ 997, com 12 meses de acesso.</span></div>
+            </div>
+            <a class="btn" id="btnTeste" href="/teste/?a=prev&amp;o=oferta">Testar 7 dias grátis</a>
+            <div class="selos"><span>Sem cartão</span><span>Acesso por e-mail na hora</span><span>Grupo da comunidade</span></div>
+
+            <div class="ancora" id="ancora">
+              <div><span>Social media, por ano (R$ 800 a R$ 2.500 por mês)</span><b>R$ 9.600+</b></div>
+              <div><span>Site do escritório com web designer</span><b>R$ 3.000+</b></div>
+              <div id="ancHoras" hidden><span id="ancHorasTx"></span><b id="ancHorasVal"></b></div>
+            </div>
+            <div class="preco">
+              <div class="de">Depois do teste, <span id="precoNome">a sua área</span> + Marketing por</div>
+              <div class="val"><small>R$</small>997</div>
+              <div class="par">à vista ou 12x de R$ 103,11 no cartão · 12 meses de acesso</div>
+              <a class="ja-compro" id="btnCompra" href="https://pay.kiwify.com.br/urkdMlQ?src=lp-oferta">Já decidi: quero comprar agora</a>
+              <div class="selos"><span>Compra segura</span><span>7 dias de garantia</span><span>Pix ou cartão</span></div>
+            </div>
+
+            <div class="incl">
+              <div>
+                <h4 id="inclTit">Previdenciário</h4>
+                <ul id="inclArea"></ul>
+              </div>
+              <div>
+                <h4>Marketing</h4>
+                <ul>
+                  <li><b>Conteúdo com a sua voz:</b> reels, carrosséis, estáticos e artigos nas suas personas</li>
+                  <li><b>Arte pronta</b> com a sua marca, ou direto na sua conta do Canva</li>
+                  <li><b>Edição de vídeo:</b> pausas fora, legenda e gancho no vídeo que você gravou</li>
+                  <li><b>Calendário editorial</b> do mês inteiro da sua área</li>
+                  <li><b>Site do escritório no ar</b>, com blog, no seu domínio</li>
+                  <li><b>Páginas de campanha</b> com Pixel e WhatsApp</li>
+                  <li><b>Google Meu Negócio</b>, da criação à rotina</li>
+                  <li><b>Compliance OAB:</b> tudo filtrado pelo Provimento 205</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="aviso-claude" id="avisoClaude" hidden>
+          <b>Único pré-requisito:</b> uma assinatura paga do Claude, contratada direto no claude.ai. É o único custo fora da MaestrIA, e é nela que a MaestrIA roda.
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="gar rvl">
+          <div class="selo"><span><b>7</b><span>dias</span></span></div>
+          <div>
+            <h3>Garantia incondicional de 7 dias</h3>
+            <p>Instale, rode um caso real e gere um conteúdo do seu escritório. Se não fizer sentido para você, devolvemos o valor integral, direto na plataforma de pagamento. Sem perguntas.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" style="padding-top:0">
+        <div class="centro rvl">
+          <span class="kicker">Perguntas</span>
+          <h2 class="sec">O que todo advogado pergunta antes</h2>
+        </div>
+        <div class="faqs">
+          <details class="rvl"><summary>Como funciona o teste de 7 dias?</summary><div>Você escolhe a área, recebe o acesso por e-mail e instala. Os 7 dias só começam a contar quando você instala, e não pede cartão. No fim, se quiser continuar, é a sua área + Marketing por R$ 997, com 12 meses de acesso, e nada do que você configurou se perde.</div></details>
+          <details class="rvl"><summary>Eu já uso o Claude. Por que preciso da MaestrIA?</summary><div>Porque o Claude sozinho não tem o motor de cálculo, não confere jurisprudência na base do CNJ, não conhece o seu timbrado nem a sua marca, não busca as suas intimações e não edita vídeo. A MaestrIA dá isso a ele. Você continua usando o mesmo Claude, só que ele passa a trabalhar como alguém do seu escritório.</div></details>
+          <details class="rvl"><summary>Preciso saber programar? Funciona no Mac?</summary><div>Não precisa programar, e funciona no Windows e no Mac. Você arrasta o arquivo para a conversa do Claude e pede para instalar. Tem <a href="/instalacao.html" style="color:var(--red-ink)">guia passo a passo</a> e, se travar, o grupo da comunidade te ajuda.</div></details>
+          <details class="rvl"><summary>Inventa acórdão como o ChatGPT?</summary><div>Não. Toda decisão passa pela base do CNJ e pelo site do tribunal, e leis, súmulas e temas são conferidos em fonte oficial. Quando não dá para confirmar, ela avisa em vez de inventar.</div></details>
+          <details class="rvl"><summary>Os dados dos meus clientes ficam seguros?</summary><div>Sim. CPF, laudo, CNIS e processo ficam em pastas suas, no seu computador ou no seu Google Drive. Nada vai para servidor nosso.</div></details>
+          <details class="rvl"><summary>É assinatura? Como recebo o acesso?</summary><div>Não é mensalidade: você paga uma vez e tem 12 meses de acesso, com todas as atualizações do período. O acesso chega no seu e-mail logo depois do pagamento, por Pix ou cartão.</div></details>
+          <details class="rvl"><summary>Substitui a agência de tráfego?</summary><div>Não. A MaestrIA produz o site, a página de campanha, o conteúdo e a pesquisa de praça. O anúncio pago continua com quem opera tráfego todo dia. Ainda não tem um? A Impacto Marketing Jurídico opera o tráfego de escritórios de advocacia.</div></details>
+          <details class="rvl"><summary>Por que preciso de assinatura do Claude?</summary><div>O Claude é a inteligência que faz o trabalho pesado, e a MaestrIA é a camada jurídica e de marketing que roda em cima dele. A assinatura é contratada direto no claude.ai e é o único custo fora da MaestrIA.</div></details>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    MaestrIA · Samurai Lab · <a href="/termos.html">Termos</a> · <a href="/privacidade.html">Privacidade</a> · <a href="/suporte.html">Suporte</a>
+  </div>
+</footer>
+
+<div class="ilha" id="ilha" aria-hidden="true">
+  <span><b>7 dias grátis</b> · depois R$ 997 por 12 meses</span>
+  <a href="#planos" tabindex="-1">Testar grátis</a>
+</div>
+
+<script>
+(function () {
+  var CHAVE = 'maestria-oferta-v1';
+  /* Os mesmos checkouts de área + Marketing (R$ 997) da página /teste/. */
+  var CHECKOUT = {
+    prev: 'urkdMlQ', trab: '3J6V58l', familia: 'DqlfgtF', consumidor: 'Tta4Ybk',
+    bancario: 'ISMiVVJ', criminal: 'bee3JLu', imobiliario: 'JpqjpOD', empresarial: 'X5KjoQ0'
+  };
+  var NOMES = [['prev', 'Previdenciário'], ['trab', 'Trabalhista'], ['familia', 'Família'], ['consumidor', 'Consumidor'],
+    ['bancario', 'Bancário'], ['criminal', 'Criminal'], ['imobiliario', 'Imobiliário'], ['empresarial', 'Empresarial']];
+  var NOME = {}; NOMES.forEach(function (n) { NOME[n[0]] = n[1]; });
+  var GERAL = [
+    ['Petições no seu timbrado', 'a partir de 1 ou 2 modelos seus, em Word'],
+    ['Jurisprudência conferida', 'cada decisão checada na fonte oficial, com link'],
+    ['Todos os comandos da área', 'com as atualizações dos 12 meses']
+  ];
+  var AREA = {
+    prev: { itens: [
+      ['Cálculo previdenciário completo', 'RMI, auxílio-acidente, atrasados e tempo especial, com memória aberta'],
+      ['Auditor de CNIS', 'vínculo faltante e contribuição não computada'],
+      ['Perícia de ponta a ponta', 'quesitos, impugnação de PPP e de laudo'],
+      ['Petições no seu timbrado', 'a partir de 1 ou 2 modelos seus, em Word'],
+      ['Jurisprudência conferida', 'cada decisão checada no CNJ e no site do tribunal'],
+      ['Jurimetria oficial do CNJ', 'procedência e acordo por vara, antes de ajuizar'],
+      ['Intimações pela sua OAB', 'publicações do dia com o vencimento calculado']
+    ]},
+    trab: { itens: [
+      ['Verbas rescisórias completas', 'FGTS + multa de 40%, com memória apresentável ao juízo'],
+      ['Hora extra com reflexos', 'seguindo a ADC 58 do STF e a Lei 14.905'],
+      ['Insalubridade e periculosidade', 'o adicional com os reflexos'],
+      ['Petições no seu timbrado', 'a partir de 1 ou 2 modelos seus, em Word'],
+      ['Jurisprudência conferida', 'súmulas do TST e decisões checadas no CNJ'],
+      ['Jurimetria oficial do CNJ', 'procedência e acordo por vara, comparação entre TRTs'],
+      ['Preparador de audiência', 'roteiro a partir dos autos e preparação de testemunha']
+    ]}
+  };
+  var PERGUNTAS = [
+    { id: 'area', q: 'Qual é a sua área principal?', grade: true, a: NOMES.map(function (n) { return [n[1], n[0]]; }) },
+    { id: 'casos', q: 'Quantos casos ativos você tem hoje?', a: [['Até 30', 1], ['De 30 a 100', 2], ['Mais de 100', 3]] },
+    { id: 'pecas', q: 'Quanto tempo por semana vai em petição e cálculo?', a: [['Até 5 horas', 4], ['De 5 a 10 horas', 8], ['Mais de 10 horas', 13]] },
+    { id: 'insta', q: 'E o Instagram do escritório?', a: [['Posto toda semana, e me toma tempo', 4], ['Posto quando sobra tempo', 2], ['Está parado', 0]] },
+    { id: 'claude', q: 'Você já assina o Claude?', a: [['Sim, um plano pago', 'pago'], ['Uso o gratuito', 'gratis'], ['Ainda não uso', 'nao']] }
+  ];
+
+  function ler() { try { return JSON.parse(localStorage.getItem(CHAVE) || '{}'); } catch (e) { return {}; } }
+  function gravar(o) { try { localStorage.setItem(CHAVE, JSON.stringify(o)); } catch (e) {} }
+  var estado = ler();
+
+  var $ = function (id) { return document.getElementById(id); };
+  var video = $('vsl'), ouvir = $('ouvir'), barra = $('barra'), falta = $('falta');
+  var liberado = false, comSom = false;
+
+  /* ---------- vídeo e trava ---------- */
+  function some() { $('skeleton').hidden = true; }
+  video.addEventListener('loadeddata', some);
+  video.addEventListener('canplay', some);
+  video.addEventListener('error', function () { some(); liberar(); });
+  setTimeout(some, 6000);
+
+  ouvir.addEventListener('click', function () {
+    if (!comSom) { video.currentTime = 0; comSom = true; }
+    video.muted = false;
+    ouvir.hidden = true;
+    var p = video.play(); if (p && p.catch) p.catch(function () {});
+  });
+  video.addEventListener('click', function () {
+    if (ouvir.hidden) { if (video.paused) video.play(); else video.pause(); } else ouvir.click();
+  });
+
+  function mmss(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  /* CORTE em segundos para o vídeo e libera a página antes do fim (0 = vídeo inteiro).
+     O vídeo atual (o mesmo do /teste/) fecha chamando para os 7 dias grátis, que é o botão desta página. */
+  var CORTE = 0;
+  video.addEventListener('timeupdate', function () {
+    if (!video.duration) return;
+    var total = CORTE && CORTE < video.duration ? CORTE : video.duration;
+    var fim = Math.max(0, total - 1);
+    barra.style.width = Math.min(100, video.currentTime / total * 100) + '%';
+    if (CORTE && video.currentTime >= CORTE) { video.pause(); video.currentTime = CORTE; }
+    if (!liberado) {
+      falta.textContent = 'Libera em ' + mmss(fim - video.currentTime);
+      if (video.currentTime >= fim) liberar();
+    }
+  });
+  video.addEventListener('ended', liberar);
+  $('jaVi').addEventListener('click', function () { liberar(); });
+
+  var rolar = true;
+  function liberar() {
+    if (liberado) return;
+    liberado = true;
+    estado.liberado = true; gravar(estado);
+    $('trava').hidden = true;
+    var box = $('liberado'); box.hidden = false; box.classList.add('abre');
+    observarEntrada();
+    if (rolar) setTimeout(function () { $('diagnostico').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
+  }
+
+  /* ---------- quiz ---------- */
+  var passo = 0, resp = {};
+  function desenhar() {
+    var p = PERGUNTAS[passo];
+    $('qProg').style.width = (passo / PERGUNTAS.length * 100) + '%';
+    var h = '<div class="q-num">Pergunta ' + (passo + 1) + ' de ' + PERGUNTAS.length + '</div>' +
+      '<div class="q-txt">' + p.q + '</div><div class="q-ops' + (p.grade ? ' grade' : '') + '">';
+    p.a.forEach(function (op, i) { h += '<button type="button" data-i="' + i + '">' + op[0] + '<span aria-hidden="true">›</span></button>'; });
+    $('qCorpo').innerHTML = h + '</div>';
+    $('qCorpo').querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () { escolher(p.a[+b.getAttribute('data-i')][1]); });
+    });
+  }
+  function escolher(v) {
+    resp[PERGUNTAS[passo].id] = v;
+    if (passo < PERGUNTAS.length - 1) { passo++; desenhar(); return; }
+    $('qProg').style.width = '100%';
+    $('qCorpo').innerHTML = '<div class="montando"><i></i><div>Montando a sua condição…</div></div>';
+    setTimeout(function () { concluir(resp); }, 1300);
+  }
+  function concluir(r) {
+    estado.resp = r; gravar(estado);
+    $('quiz').hidden = true; $('pular').hidden = true;
+    var horas = (r.pecas || 0) + (r.insta || 0);
+    var mes = horas * 4;
+    var res = $('res');
+    res.innerHTML = '<div class="kicker">A sua conta</div>' +
+      '<div class="num">' + mes + '<small> horas por mês</small></div>' +
+      '<p>É o tempo que vai em <b>petição, cálculo e Instagram</b> pelo que você respondeu. ' +
+      (mes ? 'Se a MaestrIA devolver só metade disso, são <b>' + Math.round(mes / 2) + ' horas por mês</b> de volta para atender e captar cliente.' : '') + '</p>' +
+      '<p class="nota">Estimativa com base nas suas respostas.</p>';
+    res.hidden = false; res.classList.add('abre');
+    if (mes) {
+      $('ancHorasTx').textContent = 'As suas ' + mes + ' horas por mês no trabalho mecânico';
+      $('ancHorasVal').textContent = mes * 12 + ' h/ano';
+      $('ancHoras').hidden = false;
+    }
+    $('avisoClaude').hidden = r.claude === 'pago';
+    if (CHECKOUT[r.area]) area(r.area);
+    if (rolar) setTimeout(function () { $('planos').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 2200);
+  }
+  $('pular').addEventListener('click', function () {
+    $('quiz').hidden = true; $('pular').hidden = true;
+    $('avisoClaude').hidden = false;
+    $('planos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ---------- oferta por área ---------- */
+  $('areas').innerHTML = NOMES.map(function (n) {
+    return '<button type="button" role="radio" aria-checked="false" data-a="' + n[0] + '">' + n[1] + '</button>';
+  }).join('');
+  $('areas').querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () { area(b.getAttribute('data-a')); });
+  });
+  function area(a) {
+    var itens = AREA[a] ? AREA[a].itens : GERAL;
+    $('areas').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-checked', b.getAttribute('data-a') === a); });
+    $('btnTeste').href = '/teste/?a=' + a + '&o=oferta';
+    $('btnTeste').textContent = 'Testar 7 dias grátis: ' + NOME[a];
+    $('btnCompra').href = 'https://pay.kiwify.com.br/' + CHECKOUT[a] + '?src=lp-oferta';
+    $('precoNome').textContent = NOME[a];
+    $('inclTit').textContent = NOME[a];
+    $('inclArea').innerHTML = itens.map(function (it) { return '<li><b>' + it[0] + ':</b> ' + it[1] + '</li>'; }).join('');
+  }
+  area('prev');
+
+  /* ---------- entrada suave e ilha ---------- */
+  function observarEntrada() {
+    var els = document.querySelectorAll('.rvl');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('on'); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, { threshold: .12 });
+    els.forEach(function (e) { io.observe(e); });
+    /* A ilha só aparece depois do topo e some quando a oferta está na tela. */
+    var ilha = $('ilha'), planos = $('planos'), ofertaNaTela = false;
+    function ilhaAtualiza() {
+      var on = liberado && !ofertaNaTela && window.scrollY > 700;
+      ilha.classList.toggle('on', on);
+      ilha.setAttribute('aria-hidden', on ? 'false' : 'true');
+    }
+    new IntersectionObserver(function (es) { ofertaNaTela = es[0].isIntersecting; ilhaAtualiza(); }, { threshold: 0 }).observe(planos);
+    window.addEventListener('scroll', ilhaAtualiza, { passive: true });
+  }
+
+  desenhar();
+  /* Quem já viu o vídeo volta com a página aberta, sem pulo de rolagem. */
+  if (estado.liberado || /[?&]liberado=1/.test(location.search)) {
+    rolar = false;
+    liberar();
+    if (estado.resp) concluir(estado.resp);
+    rolar = true;
+  }
+})();
+</script>
+</body>
+</html>
