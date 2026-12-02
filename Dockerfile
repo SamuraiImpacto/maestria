@@ -85,6 +85,8 @@ COPY cohort/ ./cohort/
 COPY iscas/ ./iscas/
 # Estudo de teses por área do direito (isca, 29/11/2026): sem este COPY a /teses/ não sobe.
 COPY teses/ ./teses/
+# Página de venda com vídeo travado, quiz e oferta de R$ 997 (área + Marketing), 02/12/2026.
+COPY oferta/ ./oferta/
 
 # O navegador guardava a página antiga e o Samurai via versão velha (22/11/2026).
 # Manda o navegador conferir com o servidor a cada visita; se nada mudou, a resposta é curta (304).
