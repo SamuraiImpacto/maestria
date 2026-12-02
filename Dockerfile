@@ -85,6 +85,8 @@ COPY cohort/ ./cohort/
 COPY iscas/ ./iscas/
 # Estudo de teses por área do direito (isca, 29/11/2026): sem este COPY a /teses/ não sobe.
 COPY teses/ ./teses/
+# O mesmo estudo no domínio da Impacto (estudoteses.impactomarketingjuridico.com.br), issue #181.
+COPY nginx-estudo-teses-impacto.conf /etc/nginx/conf.d/estudo-teses-impacto.conf
 
 # O navegador guardava a página antiga e o Samurai via versão velha (22/11/2026).
 # Manda o navegador conferir com o servidor a cada visita; se nada mudou, a resposta é curta (304).
