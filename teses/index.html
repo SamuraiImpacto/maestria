@@ -536,18 +536,18 @@ select optgroup{color:var(--accent);font-style:normal}
       </div>
     </div>
     <div class="cap-card" id="liberar">
-      <p class="cap-tit">Acesse o estudo completo</p>
-      <p class="cap-sub">Grátis. Abre na hora, aqui mesmo.</p>
+      <p class="cap-tit">Quer essas teses rodando no seu escritório?</p>
+      <p class="cap-sub">O estudo está aberto aqui embaixo, sem cadastro. Se quiser ajuda para pôr no ar, deixe seu WhatsApp e o time da Impacto te chama.</p>
       <form id="form" novalidate>
         <label>Seu nome<input id="fNome" autocomplete="name" maxlength="120" placeholder="Como você se chama"></label>
         <label>WhatsApp com DDD<input id="fZap" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 90000-0000"></label>
         <label>Área principal<select id="fArea"><option>Previdenciário</option><option>Trabalhista</option><option>Bancário</option><option>Família</option><option>Criminal</option><option>Consumidor</option><option>Cível</option><option>Tributário</option><option>Empresarial</option><option>Imobiliário</option><option>Outra</option></select></label>
         <label>Tamanho do escritório<select id="fTam"><option>Só eu</option><option>2 a 5 pessoas</option><option>6 a 15 pessoas</option><option>Mais de 15 pessoas</option></select></label>
         <input class="isca-campo" id="fSite" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" id="fBotao" type="submit">Quero o estudo completo</button>
+        <button class="btn" id="fBotao" type="submit">Quero falar com o time da Impacto</button>
         <p class="erro" id="fErro" hidden></p>
       </form>
-      <div class="cap-ok" id="fOk" hidden><b>Estudo liberado ✓</b><span>Role a página: está tudo logo abaixo.</span><a class="btn" href="#numeros">Ver o estudo</a></div>
+      <div class="cap-ok" id="fOk" hidden><b>Pedido enviado ✓</b><span>O time da Impacto vai te chamar no WhatsApp. Enquanto isso, o estudo está logo abaixo.</span><a class="btn" href="#numeros">Ver o estudo</a></div>
       <p class="cap-seg">Seus dados ficam só com a Impacto. Nada de spam.</p>
     </div>
   </div>
@@ -832,7 +832,8 @@ const ESPACO = {"uf":{
   evento("visita");
 
   // ---------- Áreas: desenhadas a partir dos dados organizados (AREAS_DADOS) ----------
-  var LIBERADO = ls("teses_liberado") === "1";
+  // Desde 02/12/2026 o estudo é aberto (pedido do Samurai): o formulário virou só o pedido de contato.
+  var LIBERADO = true;
   var areaAtual = null, teseAtual = null;
   function el(tag, cls, txt){ var e = document.createElement(tag); if(cls){ e.className = cls; } if(txt != null && txt !== ""){ e.textContent = txt; } return e; }
   function lista(titulo, itens, cls){ if(!itens || !itens.length){ return null; } var d = el("div", "lista" + (cls ? " " + cls : "")); d.appendChild(el("h5", "", titulo)); var u = el("ul"); itens.forEach(function(t){ u.appendChild(el("li", "", t)); }); d.appendChild(u); return d; }
@@ -841,8 +842,6 @@ const ESPACO = {"uf":{
   function liberar(rolar){
     LIBERADO = true;
     document.body.classList.remove("travado");
-    var ok = document.getElementById("fOk"); if(ok){ ok.hidden = false; }
-    var fm = document.getElementById("form"); if(fm){ fm.hidden = true; }
     var c = document.getElementById("conteudo"); c.hidden = false;
     c.querySelectorAll(".reveal").forEach(function(r){ r.classList.add("in"); });
     if(areaAtual){ desenharArea(areaAtual); }
@@ -1086,8 +1085,7 @@ const ESPACO = {"uf":{
   };
 
 
-  if(LIBERADO){ liberar(false); }
-  // Antes do cadastro, os links do sumário para o conteúdo levam ao cadastro
+  liberar(false);
   document.querySelectorAll(".toc a").forEach(function(a){ a.addEventListener("click", function(e){ var h = a.getAttribute("href"); if(LIBERADO || h === "#hero" || h === "#numeros" || h === "#liberar"){ return; } e.preventDefault(); e.stopImmediatePropagation(); irCadastro(); }, true); });
   var areaQ = (q.get("area") || "").toLowerCase();
   desenharArea(AREAS_DADOS[areaQ] ? areaQ : Object.keys(AREAS_DADOS)[0]);
@@ -1106,13 +1104,13 @@ const ESPACO = {"uf":{
     var corpo = {acao: "lead", isca: ISCA, publico: "aberto", nome: nome, whatsapp: zap,
       area: document.getElementById("fArea").value, tamanho: document.getElementById("fTam").value,
       visitante: visitante, origem: ORIG, utm: utmLimpa(), site: document.getElementById("fSite").value,
-      resumo: {estudo: "teses por área do direito 2026"}};
-    bt.disabled = true; bt.textContent = "Liberando...";
-    var feito = function(){ ls("teses_liberado", "1"); ls("teses_dados", JSON.stringify({nome: corpo.nome, whatsapp: corpo.whatsapp, area: corpo.area, tamanho: corpo.tamanho})); evento("cadastro"); liberar(true); bt.textContent = "Estudo aberto"; };
+      resumo: {estudo: "teses por área do direito 2026", quer_falar: true, cta: "formulario_topo"}};
+    bt.disabled = true; bt.textContent = "Enviando...";
+    var feito = function(){ ls("teses_dados", JSON.stringify({nome: corpo.nome, whatsapp: corpo.whatsapp, area: corpo.area, tamanho: corpo.tamanho})); evento("cadastro"); document.getElementById("fOk").hidden = false; document.getElementById("form").hidden = true; };
     if(ENSAIO){ feito(); return; }
     fetch(EDGE, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corpo)})
       .then(function(r){ if(r.ok){ feito(); return; } return r.json().catch(function(){ return {}; }).then(function(j){ throw new Error(j && j.erro ? j.erro : ""); }); })
-      .catch(function(err){ bt.disabled = false; bt.textContent = "Quero o estudo completo"; erro.textContent = (err && err.message) ? err.message : "Não consegui liberar agora. Confira sua internet e tente de novo."; erro.hidden = false; });
+      .catch(function(err){ bt.disabled = false; bt.textContent = "Quero falar com o time da Impacto"; erro.textContent = (err && err.message) ? err.message : "Não consegui enviar agora. Confira sua internet e tente de novo."; erro.hidden = false; });
   });
 
   // Calculadora da tese
