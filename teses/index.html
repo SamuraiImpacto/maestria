@@ -250,6 +250,14 @@ body.travado .content{margin-left:0}
 .cap-tit{margin:0;font-size:26px;font-weight:900;line-height:1.2;color:var(--ink)}
 .cap-sub{margin:6px 0 18px;font-size:15px;color:var(--soft)}
 .cap-card form{display:grid;gap:12px}
+.fim-form form{display:grid;gap:12px;max-width:520px;margin:0 auto;text-align:left}
+.fim-form label{display:grid;gap:6px;font-size:13.5px;font-weight:800}
+.fim-form form .btn{width:100%;justify-content:center;margin-top:6px}
+.fim-form .erro{margin:4px 0 0;font-size:14.5px}
+.fim-form .cap-ok{max-width:520px;margin:0 auto}
+.cap-aberto .btn{text-decoration:none}
+.cap-link{display:block;margin-top:14px;text-align:center;font-size:14.5px;color:var(--soft)}
+.cap-link:hover{color:var(--ink)}
 .cap-card label{display:grid;gap:6px;font-size:13.5px;font-weight:800}
 .cap-card .btn{width:100%;justify-content:center;margin-top:6px;font-size:17px;padding:16px}
 .cap-card .erro{margin:4px 0 0;font-size:14.5px}
@@ -535,20 +543,11 @@ select optgroup{color:var(--accent);font-style:normal}
         <div><b>1,1 mi</b><span>ações de BPC por deficiência em 2026, até setembro</span></div>
       </div>
     </div>
-    <div class="cap-card" id="liberar">
-      <p class="cap-tit">Quer essas teses rodando no seu escritório?</p>
-      <p class="cap-sub">O estudo está aberto aqui embaixo, sem cadastro. Se quiser ajuda para pôr no ar, deixe seu WhatsApp e o time da Impacto te chama.</p>
-      <form id="form" novalidate>
-        <label>Seu nome<input id="fNome" autocomplete="name" maxlength="120" placeholder="Como você se chama"></label>
-        <label>WhatsApp com DDD<input id="fZap" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 90000-0000"></label>
-        <label>Área principal<select id="fArea"><option>Previdenciário</option><option>Trabalhista</option><option>Bancário</option><option>Família</option><option>Criminal</option><option>Consumidor</option><option>Cível</option><option>Tributário</option><option>Empresarial</option><option>Imobiliário</option><option>Outra</option></select></label>
-        <label>Tamanho do escritório<select id="fTam"><option>Só eu</option><option>2 a 5 pessoas</option><option>6 a 15 pessoas</option><option>Mais de 15 pessoas</option></select></label>
-        <input class="isca-campo" id="fSite" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" id="fBotao" type="submit">Quero falar com o time da Impacto</button>
-        <p class="erro" id="fErro" hidden></p>
-      </form>
-      <div class="cap-ok" id="fOk" hidden><b>Pedido enviado ✓</b><span>O time da Impacto vai te chamar no WhatsApp. Enquanto isso, o estudo está logo abaixo.</span><a class="btn" href="#numeros">Ver o estudo</a></div>
-      <p class="cap-seg">Seus dados ficam só com a Impacto. Nada de spam.</p>
+    <div class="cap-card cap-aberto">
+      <p class="cap-tit">O estudo está aberto, sem cadastro</p>
+      <p class="cap-sub">Escolha a sua área e veja as teses que mais crescem, o cliente de cada uma e a mensagem pronta para atender.</p>
+      <a class="btn" href="#areas">Ver as teses da minha área</a>
+      <a class="cap-link" href="#numeros">Ou comece pelos números do país</a>
     </div>
   </div>
 </header>
@@ -652,11 +651,21 @@ select optgroup{color:var(--accent);font-style:normal}
       </div>
     </div>
 
-    <div class="fim-cta">
+    <div class="fim-cta fim-form" id="liberar">
       <p class="eyebrow">Próximo passo</p>
       <h3>Quer essas teses rodando no seu escritório?</h3>
-      <p>Clique e o time da Impacto te chama no WhatsApp para mostrar o que dá para fazer no seu caso.</p>
-      <button class="btn" id="ctaDiag" type="button">Quero falar com o time da Impacto</button>
+      <p>Deixe seu WhatsApp e o time da Impacto te chama para mostrar o que dá para fazer no seu caso.</p>
+      <form id="form" novalidate>
+        <label>Seu nome<input id="fNome" autocomplete="name" maxlength="120" placeholder="Como você se chama"></label>
+        <label>WhatsApp com DDD<input id="fZap" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 90000-0000"></label>
+        <label>Área principal<select id="fArea"><option>Previdenciário</option><option>Trabalhista</option><option>Bancário</option><option>Família</option><option>Criminal</option><option>Consumidor</option><option>Cível</option><option>Tributário</option><option>Empresarial</option><option>Imobiliário</option><option>Outra</option></select></label>
+        <label>Tamanho do escritório<select id="fTam"><option>Só eu</option><option>2 a 5 pessoas</option><option>6 a 15 pessoas</option><option>Mais de 15 pessoas</option></select></label>
+        <input class="isca-campo" id="fSite" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" id="fBotao" type="submit">Quero falar com o time da Impacto</button>
+        <p class="erro" id="fErro" hidden></p>
+      </form>
+      <div class="cap-ok" id="fOk" hidden><b>Pedido enviado ✓</b><span>O time da Impacto vai te chamar no WhatsApp.</span><a class="btn" href="#areas">Voltar às teses</a></div>
+      <p class="cap-seg">Seus dados ficam só com a Impacto. Nada de spam.</p>
     </div>
     <p class="note" style="margin-top:28px">Fontes: Justiça em Números 2026 e Painel de Estatísticas do CNJ; TST (assuntos mais recorrentes e Relatório Geral 2025); Boletim Estatístico da Previdência Social, set/2026; Tabela de Honorários da OAB/SP 2026; Lei 8.213/1991. Custos por lead: mediana dos escritórios que a gente acompanha. Material informativo; o advogado decide como aplicar na publicidade dele.</p>
   </div>
@@ -1104,7 +1113,7 @@ const ESPACO = {"uf":{
     var corpo = {acao: "lead", isca: ISCA, publico: "aberto", nome: nome, whatsapp: zap,
       area: document.getElementById("fArea").value, tamanho: document.getElementById("fTam").value,
       visitante: visitante, origem: ORIG, utm: utmLimpa(), site: document.getElementById("fSite").value,
-      resumo: {estudo: "teses por área do direito 2026", quer_falar: true, cta: "formulario_topo"}};
+      resumo: {estudo: "teses por área do direito 2026", quer_falar: true, cta: "formulario_fim"}};
     bt.disabled = true; bt.textContent = "Enviando...";
     var feito = function(){ ls("teses_dados", JSON.stringify({nome: corpo.nome, whatsapp: corpo.whatsapp, area: corpo.area, tamanho: corpo.tamanho})); evento("cadastro"); document.getElementById("fOk").hidden = false; document.getElementById("form").hidden = true; };
     if(ENSAIO){ feito(); return; }
@@ -1157,7 +1166,6 @@ const ESPACO = {"uf":{
   var eAds = document.getElementById("eAds");
   ESPACO.anuncios.forEach(function(a){ var tr = document.createElement("tr"); [a[0], a[1].toLocaleString("pt-BR"), (a[1] / ESPACO.total_oab * 1000).toLocaleString("pt-BR", {maximumFractionDigits: 1})].forEach(function(v){ var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); }); eAds.appendChild(tr); });
 
-  var ctaD = document.getElementById("ctaDiag"); ctaD.addEventListener("click", function(e){ e.preventDefault(); quererFalar("o estudo de teses", "fim_estudo_teses", ctaD); });
   // Barra de progresso, entrada suave, sumário com destaque e menu no celular
   var pbar = document.getElementById("pbar");
   function onScroll(){ var d = document.documentElement, max = d.scrollHeight - innerHeight; pbar.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + "%"; }
