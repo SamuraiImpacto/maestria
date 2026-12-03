@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Estudo de teses por área do direito 2026 | Samurai do Jurídico</title>
+<title>Estudo de teses por área do direito 2026 | Impacto Marketing Jurídico</title>
 <meta name="description" content="Quantas ações de cada tese entram na Justiça por ano, de 2020 até 2026, as mais urgentes em cada área, quem é o cliente, como atender, como se posicionar e que anúncio traz ele.">
-<meta property="og:title" content="Estudo de teses por área do direito 2026 | Samurai do Jurídico">
+<meta property="og:title" content="Estudo de teses por área do direito 2026 | Impacto Marketing Jurídico">
 <meta property="og:description" content="Quantas ações de cada tese entram na Justiça por ano, de 2020 até 2026, as mais urgentes em cada área, quem é o cliente, como atender, como se posicionar e que anúncio traz ele.">
 <meta name="robots" content="noindex">
 <style>
@@ -309,6 +309,12 @@ body.modo-tese .content{margin-left:0}
 #impacto .video .tema{margin-top:6px;font-size:20px;font-weight:900;line-height:1.25;color:var(--ink)}
 @media (max-width:900px){#eRes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){#impacto .videos{grid-template-columns:1fr}.tese-pag{padding-top:76px}.tese-cta,.fim-cta{padding:24px 18px}.ts-sec{padding-top:30px}}
+#impacto .videos-curtos{grid-template-columns:repeat(3,minmax(0,1fr))}
+#impacto .video.vertical .frame{aspect-ratio:9/16}
+#impacto .video.vertical .frame video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.fim-cta .btn-diag{display:inline-flex;text-decoration:none;margin-bottom:6px}
+.fim-cta .fim-ou{margin:22px auto 12px;font-size:14.5px;color:var(--soft)}
+@media (max-width:640px){#impacto .videos-curtos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#impacto .video.vertical .meta{padding:12px}#impacto .video.vertical .tema{font-size:15px}}
 .serie{margin:14px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px}
 .serie-tit{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
 .serie-barras{display:flex;align-items:flex-end;gap:6px;height:150px}
@@ -651,10 +657,56 @@ select optgroup{color:var(--accent);font-style:normal}
       </div>
     </div>
 
+    <div class="videos videos-curtos">
+      <div class="video vertical reveal">
+        <button class="frame" onclick="playMp4(this,'/teses/videos/melissa.mp4')" aria-label="Assistir depoimento da Melissa">
+          <img class="poster" loading="lazy" src="/teses/videos/melissa.jpg" alt="Depoimento Melissa">
+          <span class="play">▶</span>
+        </button>
+        <div class="meta"><div class="nome">Melissa · Previdenciário</div><div class="tema">Quase 500 contratos por mês de auxílio-acidente</div></div>
+      </div>
+      <div class="video vertical reveal">
+        <button class="frame" onclick="playVid(this,'2Ou9Gtgao00')" aria-label="Assistir depoimento: Priscila">
+          <img class="poster" loading="lazy" src="https://i.ytimg.com/vi/2Ou9Gtgao00/oar2.jpg" alt="Depoimento Priscila">
+          <span class="play">▶</span>
+        </button>
+        <div class="meta"><div class="nome">Priscila</div><div class="tema">Do cheque especial a 50 contratos por mês</div></div>
+      </div>
+      <div class="video vertical reveal">
+        <button class="frame" onclick="playVid(this,'Zzmc1L6Rsa8')" aria-label="Assistir depoimento: Priscila Duarte">
+          <img class="poster" loading="lazy" src="https://i.ytimg.com/vi/Zzmc1L6Rsa8/oar2.jpg" alt="Depoimento Priscila Duarte">
+          <span class="play">▶</span>
+        </button>
+        <div class="meta"><div class="nome">Priscila Duarte</div><div class="tema">35 contratos nos primeiros dias</div></div>
+      </div>
+      <div class="video vertical reveal">
+        <button class="frame" onclick="playVid(this,'k1Knn33pyYU')" aria-label="Assistir depoimento: Jade · Trabalhista">
+          <img class="poster" loading="lazy" src="https://i.ytimg.com/vi/k1Knn33pyYU/oar2.jpg" alt="Depoimento Jade · Trabalhista">
+          <span class="play">▶</span>
+        </button>
+        <div class="meta"><div class="nome">Jade · Trabalhista</div><div class="tema">Escritório 100% online e o primeiro milhão</div></div>
+      </div>
+      <div class="video vertical reveal">
+        <button class="frame" onclick="playVid(this,'XhAdGkL4c2U')" aria-label="Assistir depoimento: Cláudia">
+          <img class="poster" loading="lazy" src="https://i.ytimg.com/vi/XhAdGkL4c2U/oar2.jpg" alt="Depoimento Cláudia">
+          <span class="play">▶</span>
+        </button>
+        <div class="meta"><div class="nome">Cláudia</div><div class="tema">Se posicionou e passou de 80 mil seguidores</div></div>
+      </div>
+      <div class="video vertical reveal">
+        <button class="frame" onclick="playVid(this,'ruzW2Q-J488')" aria-label="Assistir depoimento: Monique">
+          <img class="poster" loading="lazy" src="https://i.ytimg.com/vi/ruzW2Q-J488/oar2.jpg" alt="Depoimento Monique">
+          <span class="play">▶</span>
+        </button>
+        <div class="meta"><div class="nome">Monique</div><div class="tema">14 anos no orgânico e o primeiro anúncio</div></div>
+      </div>
+    </div>
     <div class="fim-cta fim-form" id="liberar">
       <p class="eyebrow">Próximo passo</p>
       <h3>Quer essas teses rodando no seu escritório?</h3>
-      <p>Deixe seu WhatsApp e o time da Impacto te chama para mostrar o que dá para fazer no seu caso.</p>
+      <p>Responda 5 perguntas rápidas e agende o seu Diagnóstico Digital com o time da Impacto.</p>
+      <a class="btn btn-diag" id="ctaDiagForm" href="https://analise.impactomarketingjuridico.com.br/formulario?utm_source=estudoteses&amp;utm_medium=isca&amp;utm_campaign=estudo-teses-2026&amp;utm_content=proximo-passo">Quero meu Diagnóstico Digital</a>
+      <p class="fim-ou">Prefere que a gente te chame? Deixe seu WhatsApp:</p>
       <form id="form" novalidate>
         <label>Seu nome<input id="fNome" autocomplete="name" maxlength="120" placeholder="Como você se chama"></label>
         <label>WhatsApp com DDD<input id="fZap" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 90000-0000"></label>
@@ -1099,6 +1151,19 @@ const ESPACO = {"uf":{
   var areaQ = (q.get("area") || "").toLowerCase();
   desenharArea(AREAS_DADOS[areaQ] ? areaQ : Object.keys(AREAS_DADOS)[0]);
   (function(){ var h = location.hash; if(!LIBERADO || h.indexOf("#tese-") !== 0){ return; } Object.keys(AREAS_DADOS).forEach(function(s){ var pre = "#tese-" + s + "-"; if(h.indexOf(pre) === 0){ try{ history.replaceState({tese: [s, h.slice(pre.length)]}, "", h); }catch(e){} abrirTese(s, h.slice(pre.length), null, true); } }); })();
+  // Botão do Próximo passo: leva ao formulário de qualificação da Impacto. Repassa as UTMs de
+  // quem chegou (anúncio, bio, grupo); sem UTM, a visita é marcada como da isca. utm_content diz o botão.
+  (function(){
+    var a = document.getElementById("ctaDiagForm"); if(!a){ return; }
+    var u = utmLimpa(), p = new URLSearchParams();
+    p.set("utm_source", u.utm_source || trk.o || "estudoteses");
+    p.set("utm_medium", u.utm_medium || "isca");
+    p.set("utm_campaign", u.utm_campaign || "estudo-teses-2026");
+    p.set("utm_content", "estudoteses_proximo-passo" + (u.utm_content ? "_" + u.utm_content : ""));
+    if(u.utm_term){ p.set("utm_term", u.utm_term); }
+    a.href = "https://analise.impactomarketingjuridico.com.br/formulario?" + p.toString();
+    a.addEventListener("click", function(){ evento("diagnostico"); });
+  })();
   var form = document.getElementById("form"), comecou = false;
   form.addEventListener("input", function(){ if(!comecou){ comecou = true; evento("comecou"); } });
   form.addEventListener("submit", function(e){
@@ -1179,6 +1244,13 @@ const ESPACO = {"uf":{
   document.getElementById("tocToggle").addEventListener("click", function(){ toc.classList.add("open"); });
   document.getElementById("tocClose").addEventListener("click", function(){ toc.classList.remove("open"); });
 })();
+function playMp4(el, src){
+  var v = document.createElement("video");
+  v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true;
+  v.setAttribute("title", "Depoimento");
+  el.innerHTML = ""; el.style.cursor = "default"; el.onclick = null;
+  el.appendChild(v);
+}
 function playVid(el, id){
   var f = document.createElement("iframe");
   f.setAttribute("src", "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0");
