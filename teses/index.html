@@ -513,7 +513,6 @@ select optgroup{color:var(--accent);font-style:normal}
   <p class="tt">Neste estudo</p>
   <a href="#hero">Introdução</a>
   <a href="#numeros">O Brasil em números</a>
-  <a href="#calculadora">Calculadora da tese</a>
   <a href="#espaco">Espaço no seu estado</a>
   <a href="#areas">As teses de cada área</a>
   
@@ -535,7 +534,7 @@ select optgroup{color:var(--accent);font-style:normal}
         <li><b>51 teses ranqueadas</b> por demanda, judicialização e honorário</li>
         <li><b>Persona e atendimento</b> com a primeira mensagem de WhatsApp pronta para copiar</li>
         <li><b>O gancho do anúncio</b> e as pautas de conteúdo de cada tese</li>
-        <li><b>Calculadora</b> de quanto a sua verba vira de honorário, e o espaço no seu estado</li>
+        <li><b>O espaço no seu estado</b>: quantos advogados de fora atendem o cliente da sua cidade</li>
       </ul>
       <div class="cap-prova">
         <div><b>32,7 mi</b><span>processos novos em 2026, até setembro: 5% a mais que em 2025</span></div>
@@ -565,39 +564,6 @@ select optgroup{color:var(--accent);font-style:normal}
       <div><b>585 mil</b>ações sobre empréstimo consignado em 2026, até setembro<br><small>Painel de Estatísticas do CNJ, dados até 22/09/2026</small></div>
     </div>
     <p class="note">Um mesmo processo pode ter mais de um assunto no painel do CNJ: os números não se somam. Onde o número é conta nossa, está escrito estimativa.</p>
-  </div>
-</section>
-
-<section class="section" id="calculadora">
-  <div class="wrap narrow reveal">
-    <div class="kicker-line"></div>
-    <h2>Calculadora da tese: quanto a sua verba pode virar</h2>
-    <p>Ela responde uma pergunta: <b>se eu colocar tanto em anúncio nessa tese, quanto isso pode virar de honorário?</b></p>
-    <ol class="passos">
-      <li><b>Escolha a tese</b> que você quer anunciar. O honorário já vem preenchido com a referência do estudo.</li>
-      <li><b>Coloque a verba do mês e os seus leads</b>: quanto você investe em anúncio por mês e quantos leads chegam com essa verba no seu escritório.</li>
-      <li><b>Ajuste o honorário</b> para quanto você cobra por caso dessa tese.</li>
-      <li><b>Arraste a barra</b> com a sua taxa de fechamento: de cada 100 pessoas que chamam no WhatsApp, quantas viram contrato no seu escritório.</li>
-      <li><b>Leia o resultado</b>: contratos por mês, honorário contratado e quantas vezes ele paga a verba.</li>
-    </ol>
-    <div class="calc" id="calc">
-      <div class="duas">
-        <label>Tese<select id="cTese"></select></label>
-        <label>Verba de anúncio por mês (R$)<input id="cVerba" type="number" min="300" step="100" value="3000" inputmode="numeric"></label>
-      </div>
-      <div class="duas">
-        <label>Leads por mês (os seus)<input id="cLeads" type="number" min="1" step="1" inputmode="numeric" placeholder="Quantos chegam por mês"></label>
-        <label>Honorário por caso (R$)<input id="cHon" type="number" min="100" step="100" inputmode="numeric"></label>
-      </div>
-      <label>De cada 100 leads, quantos viram contrato: <span id="cTaxaV">3</span><input id="cTaxa" type="range" min="1" max="20" value="3"></label>
-      <p class="note">Régua da nossa base: 2,5 de cada 100 é o mínimo, 5 é o ideal e até 20 só com comercial excelente.</p>
-      <div class="res">
-        <div><b id="rContratos">0</b>contratos por mês</div>
-        <div><b id="rHon">R$ 0</b>em honorário contratado por mês</div>
-        <div><b id="rRet">0x</b>retorno sobre a verba</div>
-      </div>
-      <p class="note" id="cNota"></p>
-    </div>
   </div>
 </section>
 
@@ -686,92 +652,6 @@ select optgroup{color:var(--accent);font-style:normal}
 <main id="tesePagina" class="tese-pag" hidden></main>
 </div>
 <script>
-const CALC = [
-  {
-    "area": "Previdenciário",
-    "tese": "Auxílio-Acidente",
-    "hon": 6574,
-    "fh": "piso da estimativa do estudo (BEPS set/2026 e OAB/SP 2026)"
-  },
-  {
-    "area": "Previdenciário",
-    "tese": "BPC/LOAS da pessoa com deficiência",
-    "hon": 7781,
-    "fh": "piso da estimativa do estudo"
-  },
-  {
-    "area": "Previdenciário",
-    "tese": "Aposentadoria por incapacidade e benefícios negados",
-    "hon": 9368,
-    "fh": "piso da estimativa do estudo"
-  },
-  {
-    "area": "Previdenciário",
-    "tese": "Salário-Maternidade",
-    "hon": 2037,
-    "fh": "estimativa do estudo"
-  },
-  {
-    "area": "Previdenciário",
-    "tese": "Aposentadoria especial",
-    "hon": 11537,
-    "fh": "piso da estimativa do estudo"
-  },
-  {
-    "area": "Trabalhista",
-    "tese": "Rescisão Indireta",
-    "hon": 4322,
-    "fh": "20% sobre a ordem de grandeza do TST (estimativa)"
-  },
-  {
-    "area": "Trabalhista",
-    "tese": "Insalubridade",
-    "hon": 4322,
-    "fh": "20% sobre a ordem de grandeza do TST (estimativa)"
-  },
-  {
-    "area": "Trabalhista",
-    "tese": "Acidente de Trabalho",
-    "hon": 4322,
-    "fh": "20% sobre a ordem de grandeza do TST (estimativa)"
-  },
-  {
-    "area": "Bancário",
-    "tese": "Consignado e RMC/RCC",
-    "hon": 3000,
-    "fh": "ticket de referência dos escritórios que a gente acompanha"
-  },
-  {
-    "area": "Bancário",
-    "tese": "Revisão de juros abusivos",
-    "hon": 3000,
-    "fh": "ticket de referência dos escritórios que a gente acompanha"
-  },
-  {
-    "area": "Bancário",
-    "tese": "Superendividamento",
-    "hon": 3000,
-    "fh": "ticket de referência dos escritórios que a gente acompanha"
-  },
-  {
-    "area": "Família",
-    "tese": "Divórcio",
-    "hon": 12165,
-    "fh": "mínimo OAB/SP 2026, divórcio litigioso"
-  },
-  {
-    "area": "Família",
-    "tese": "Pensão alimentícia",
-    "hon": 2607,
-    "fh": "mínimo OAB/SP 2026"
-  },
-  {
-    "area": "Criminal",
-    "tese": "Criminal geral e flagrante",
-    "hon": 5000,
-    "fh": "teto da faixa de mercado do flagrante (R$ 2 mil a R$ 5 mil)"
-  }
-]
 ;
 const QUIZ = [
  {"p":"Quantas ações de BPC/LOAS por deficiência entraram na Justiça em 2026, só até setembro?","ops":["Cerca de 110 mil","Cerca de 400 mil","Mais de 1,1 milhão"],"c":2,"fb":"1.104.941 casos novos de janeiro a setembro de 2026, pelo Painel de Estatísticas do CNJ: já mais que os 883.064 de 2025 inteiro. É o assunto previdenciário com mais ação nova no país."},
@@ -1084,31 +964,6 @@ const ESPACO = {"uf":{
     var fbqAntes = window.fbq; window.fbq = null; a.href = linkDiagnostico("proximo-passo"); window.fbq = fbqAntes;
     a.addEventListener("click", function(){ evento("diagnostico"); if(window.fbq){ try{ fbq("trackCustom", "CliqueFormularioIsca", {isca: "estudo_teses"}); }catch(e){} } });
   })();
-
-  // Calculadora da tese
-  var sel = document.getElementById("cTese");
-  var grupos = {};
-  CALC.forEach(function(t, i){
-    if(!grupos[t.area]){ grupos[t.area] = document.createElement("optgroup"); grupos[t.area].label = t.area; sel.appendChild(grupos[t.area]); }
-    var o = document.createElement("option"); o.value = i; o.textContent = t.tese; grupos[t.area].appendChild(o);
-  });
-  var brl = function(v){ return "R$ " + Math.round(v).toLocaleString("pt-BR"); };
-  var mexeu = false;
-  function preencher(){ var t = CALC[sel.value]; document.getElementById("cHon").value = t.hon; calcular(); }
-  function calcular(){
-    var t = CALC[sel.value];
-    var verba = +document.getElementById("cVerba").value || 0, leads = +document.getElementById("cLeads").value || 0;
-    var hon = +document.getElementById("cHon").value || 0, taxa = +document.getElementById("cTaxa").value;
-    document.getElementById("cTaxaV").textContent = taxa;
-    var contr = leads * taxa / 100, total = contr * hon;
-    document.getElementById("rContratos").textContent = contr.toLocaleString("pt-BR", {maximumFractionDigits: 1});
-    document.getElementById("rHon").textContent = brl(total);
-    document.getElementById("rRet").textContent = (verba > 0 ? (total / verba).toLocaleString("pt-BR", {maximumFractionDigits: 1}) : "0") + "x";
-    document.getElementById("cNota").textContent = (leads ? "" : "Coloque quantos leads chegam por mês no seu escritório para ver a conta. ") + "Estimativa, não promessa. Honorário: " + t.fh + ". O resultado depende do atendimento do escritório." + (t.area === "Previdenciário" ? " No previdenciário judicial, o honorário de êxito costuma chegar entre um ano e meio e três anos depois do contrato." : "");
-  }
-  sel.addEventListener("change", preencher);
-  ["cVerba","cLeads","cHon","cTaxa"].forEach(function(id){ document.getElementById(id).addEventListener("input", function(){ calcular(); if(!mexeu){ mexeu = true; evento("plano"); } }); });
-  preencher();
 
   // Espaço no estado: advogados ativos, suplementares e quem é de fora
   var eUf = document.getElementById("eUf"), eRes = document.getElementById("eRes");
