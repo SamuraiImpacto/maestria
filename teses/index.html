@@ -673,11 +673,11 @@ select optgroup{color:var(--accent);font-style:normal}
         <div class="meta"><div class="nome">Priscila</div><div class="tema">Do cheque especial a 50 contratos por mês</div></div>
       </div>
       <div class="video vertical reveal">
-        <button class="frame" onclick="playVid(this,'Zzmc1L6Rsa8')" aria-label="Assistir depoimento: Priscila Duarte">
-          <img class="poster" loading="lazy" src="https://i.ytimg.com/vi/Zzmc1L6Rsa8/oar2.jpg" alt="Depoimento Priscila Duarte">
+        <button class="frame" onclick="playVid(this,'48bVsoGkgY4')" aria-label="Assistir depoimento: Gabriel">
+          <img class="poster" loading="lazy" src="https://i.ytimg.com/vi/48bVsoGkgY4/oar2.jpg" alt="Depoimento Gabriel">
           <span class="play">▶</span>
         </button>
-        <div class="meta"><div class="nome">Priscila Duarte</div><div class="tema">35 contratos nos primeiros dias</div></div>
+        <div class="meta"><div class="nome">Gabriel</div><div class="tema">Saiu da montanha-russa de depender só de indicação</div></div>
       </div>
       <div class="video vertical reveal">
         <button class="frame" onclick="playVid(this,'k1Knn33pyYU')" aria-label="Assistir depoimento: Jade · Trabalhista">
@@ -909,22 +909,10 @@ const ESPACO = {"uf":{
     if(rolar){ setTimeout(function(){ c.scrollIntoView({behavior: reduz ? "auto" : "smooth"}); }, 900); }
   }
   function aviso(txt){ var a = document.getElementById("aviso"); a.textContent = txt; a.hidden = false; clearTimeout(aviso.t); aviso.t = setTimeout(function(){ a.hidden = true; }, 6000); }
-  // Quer falar com o time: o lead volta para a planilha marcado como QUENTE, com a tese.
+  // Quer falar com o time (botões das teses e do anúncio): vai para o Diagnóstico Digital da Impacto.
   function quererFalar(tese, cta, alvo){
-    var dados = {}; try{ dados = JSON.parse(ls("teses_dados") || "{}"); }catch(e){}
-    if(!dados.whatsapp){ irCadastro(); return; }
-    var corpo = {acao: "lead", isca: ISCA, publico: "aberto", nome: dados.nome, whatsapp: dados.whatsapp, area: dados.area, tamanho: dados.tamanho,
-      visitante: visitante, origem: ORIG, utm: utmLimpa(), site: "", resumo: {estudo: "teses por área do direito 2026", tese: tese, quer_falar: true, cta: cta}};
     evento("diagnostico");
-    var fim = function(){
-      var zf = String(dados.whatsapp || "").slice(-4), pn = String(dados.nome || "").split(" ")[0];
-      if(alvo && alvo.parentNode){ var c = el("div", "confirma"); c.setAttribute("role", "status"); c.appendChild(el("b", "", "Pedido enviado" + (pn ? ", " + pn : "") + " ✓")); c.appendChild(el("span", "", "O time da Impacto vai te chamar no WhatsApp terminado em " + zf + " para falar de " + tese + ". É só ficar de olho nas mensagens.")); alvo.replaceWith(c); }
-      else { aviso("Pronto! O time da Impacto vai te chamar no WhatsApp para falar de " + tese + "."); }
-    };
-    if(ENSAIO){ fim(); return; }
-    var falha = function(){ if(alvo){ alvo.disabled = false; } aviso("Não consegui enviar agora. Confira sua internet e clique de novo."); };
-    if(alvo){ alvo.disabled = true; }
-    fetch(EDGE, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corpo)}).then(function(r){ if(r.ok){ fim(); } else { falha(); } }, falha);
+    location.href = linkDiagnostico(String(cta || "tese").toLowerCase().replace(/[^a-z0-9_-]/g, "-"));
   }
   function irCadastro(){
     if(document.body.classList.contains("modo-tese")){ fecharTese(); }
@@ -1151,17 +1139,21 @@ const ESPACO = {"uf":{
   var areaQ = (q.get("area") || "").toLowerCase();
   desenharArea(AREAS_DADOS[areaQ] ? areaQ : Object.keys(AREAS_DADOS)[0]);
   (function(){ var h = location.hash; if(!LIBERADO || h.indexOf("#tese-") !== 0){ return; } Object.keys(AREAS_DADOS).forEach(function(s){ var pre = "#tese-" + s + "-"; if(h.indexOf(pre) === 0){ try{ history.replaceState({tese: [s, h.slice(pre.length)]}, "", h); }catch(e){} abrirTese(s, h.slice(pre.length), null, true); } }); })();
-  // Botão do Próximo passo: leva ao formulário de qualificação da Impacto. Repassa as UTMs de
-  // quem chegou (anúncio, bio, grupo); sem UTM, a visita é marcada como da isca. utm_content diz o botão.
-  (function(){
-    var a = document.getElementById("ctaDiagForm"); if(!a){ return; }
+  // Todo botão de "quero" leva ao formulário de qualificação da Impacto (Diagnóstico Digital).
+  // Repassa as UTMs de quem chegou (anúncio, bio, grupo); sem UTM, a visita é marcada como da isca.
+  // utm_content diz qual botão foi clicado (proximo-passo, tese_<area>_<id>, anuncio_<id>).
+  function linkDiagnostico(botao){
     var u = utmLimpa(), p = new URLSearchParams();
     p.set("utm_source", u.utm_source || trk.o || "estudoteses");
     p.set("utm_medium", u.utm_medium || "isca");
     p.set("utm_campaign", u.utm_campaign || "estudo-teses-2026");
-    p.set("utm_content", "estudoteses_proximo-passo" + (u.utm_content ? "_" + u.utm_content : ""));
+    p.set("utm_content", "estudoteses_" + botao + (u.utm_content ? "_" + u.utm_content : ""));
     if(u.utm_term){ p.set("utm_term", u.utm_term); }
-    a.href = "https://analise.impactomarketingjuridico.com.br/formulario?" + p.toString();
+    return "https://analise.impactomarketingjuridico.com.br/formulario?" + p.toString();
+  }
+  (function(){
+    var a = document.getElementById("ctaDiagForm"); if(!a){ return; }
+    a.href = linkDiagnostico("proximo-passo");
     a.addEventListener("click", function(){ evento("diagnostico"); });
   })();
   var form = document.getElementById("form"), comecou = false;
