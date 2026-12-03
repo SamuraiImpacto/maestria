@@ -250,11 +250,6 @@ body.travado .content{margin-left:0}
 .cap-tit{margin:0;font-size:26px;font-weight:900;line-height:1.2;color:var(--ink)}
 .cap-sub{margin:6px 0 18px;font-size:15px;color:var(--soft)}
 .cap-card form{display:grid;gap:12px}
-.fim-form form{display:grid;gap:12px;max-width:520px;margin:0 auto;text-align:left}
-.fim-form label{display:grid;gap:6px;font-size:13.5px;font-weight:800}
-.fim-form form .btn{width:100%;justify-content:center;margin-top:6px}
-.fim-form .erro{margin:4px 0 0;font-size:14.5px}
-.fim-form .cap-ok{max-width:520px;margin:0 auto}
 .cap-aberto .btn{text-decoration:none}
 .cap-link{display:block;margin-top:14px;text-align:center;font-size:14.5px;color:var(--soft)}
 .cap-link:hover{color:var(--ink)}
@@ -292,7 +287,7 @@ body.modo-tese .content{margin-left:0}
 .ts-n{font-size:13px;font-weight:900;letter-spacing:.1em;color:#0a0a00;background:var(--accent);border-radius:8px;padding:5px 8px}
 .ts-sec .persona{padding-bottom:24px}
 .tese-cta,.fim-cta{margin:44px 0 0;padding:34px;border-radius:24px;text-align:center;background:radial-gradient(600px 260px at 50% 0%,rgba(214,255,0,.12),transparent 70%),var(--surface);border:1px solid rgba(214,255,0,.35)}
-.tese-cta .eyebrow,.fim-cta .eyebrow{display:block;text-align:center;margin:0 0 8px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tese-cta .eyebrow,.fim-cta .eyebrow{display:block;text-align:center;margin:0 auto 8px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .tese-cta h2,.fim-cta h3{margin:0 0 10px;font-size:clamp(24px,3vw,32px);line-height:1.15}
 .tese-cta p,.fim-cta p{margin:0 auto 20px;max-width:560px;color:var(--soft)}
 .tese-cta .btn,.fim-cta .btn{font-size:17px;padding:16px 26px}
@@ -313,7 +308,6 @@ body.modo-tese .content{margin-left:0}
 #impacto .video.vertical .frame{aspect-ratio:9/16}
 #impacto .video.vertical .frame video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
 .fim-cta .btn-diag{display:inline-flex;text-decoration:none;margin-bottom:6px}
-.fim-cta .fim-ou{margin:22px auto 12px;font-size:14.5px;color:var(--soft)}
 @media (max-width:640px){#impacto .videos-curtos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#impacto .video.vertical .meta{padding:12px}#impacto .video.vertical .tema{font-size:15px}}
 .serie{margin:14px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px}
 .serie-tit{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
@@ -701,23 +695,11 @@ select optgroup{color:var(--accent);font-style:normal}
         <div class="meta"><div class="nome">Monique</div><div class="tema">14 anos no orgânico e o primeiro anúncio</div></div>
       </div>
     </div>
-    <div class="fim-cta fim-form" id="liberar">
+    <div class="fim-cta" id="liberar">
       <p class="eyebrow">Próximo passo</p>
       <h3>Quer essas teses rodando no seu escritório?</h3>
       <p>Responda algumas perguntas rápidas e o time da Impacto te chama para montar o seu plano.</p>
       <a class="btn btn-diag" id="ctaDiagForm" href="https://form.respondi.app/2cNYE9AQ?origem_conversao=estudo_teses&amp;cta=proximo-passo">Quero falar com a Impacto</a>
-      <p class="fim-ou">Prefere que a gente te chame? Deixe seu WhatsApp:</p>
-      <form id="form" novalidate>
-        <label>Seu nome<input id="fNome" autocomplete="name" maxlength="120" placeholder="Como você se chama"></label>
-        <label>WhatsApp com DDD<input id="fZap" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 90000-0000"></label>
-        <label>Área principal<select id="fArea"><option>Previdenciário</option><option>Trabalhista</option><option>Bancário</option><option>Família</option><option>Criminal</option><option>Consumidor</option><option>Cível</option><option>Tributário</option><option>Empresarial</option><option>Imobiliário</option><option>Outra</option></select></label>
-        <label>Tamanho do escritório<select id="fTam"><option>Só eu</option><option>2 a 5 pessoas</option><option>6 a 15 pessoas</option><option>Mais de 15 pessoas</option></select></label>
-        <input class="isca-campo" id="fSite" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" id="fBotao" type="submit">Quero falar com o time da Impacto</button>
-        <p class="erro" id="fErro" hidden></p>
-      </form>
-      <div class="cap-ok" id="fOk" hidden><b>Pedido enviado ✓</b><span>O time da Impacto vai te chamar no WhatsApp.</span><a class="btn" href="#areas">Voltar às teses</a></div>
-      <p class="cap-seg">Seus dados ficam só com a Impacto. Nada de spam.</p>
     </div>
     <p class="note" style="margin-top:28px">Fontes: Justiça em Números 2026 e Painel de Estatísticas do CNJ; TST (assuntos mais recorrentes e Relatório Geral 2025); Boletim Estatístico da Previdência Social, set/2026; Tabela de Honorários da OAB/SP 2026; Lei 8.213/1991. Custos por lead: mediana dos escritórios que a gente acompanha. Material informativo; o advogado decide como aplicar na publicidade dele.</p>
   </div>
@@ -917,7 +899,6 @@ const ESPACO = {"uf":{
   function irCadastro(){
     if(document.body.classList.contains("modo-tese")){ fecharTese(); }
     document.getElementById("liberar").scrollIntoView({behavior: reduz ? "auto" : "smooth"});
-    setTimeout(function(){ var n = document.getElementById("fNome"); if(n){ n.focus({preventScroll: true}); } }, reduz ? 0 : 500);
   }
 
   // Passo 1: seletor de área em cartões grandes (montado uma vez)
@@ -1154,28 +1135,6 @@ const ESPACO = {"uf":{
     var fbqAntes = window.fbq; window.fbq = null; a.href = linkDiagnostico("proximo-passo"); window.fbq = fbqAntes;
     a.addEventListener("click", function(){ evento("diagnostico"); if(window.fbq){ try{ fbq("trackCustom", "CliqueFormularioIsca", {isca: "estudo_teses"}); }catch(e){} } });
   })();
-  var form = document.getElementById("form"), comecou = false;
-  form.addEventListener("input", function(){ if(!comecou){ comecou = true; evento("comecou"); } });
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    var erro = document.getElementById("fErro"), bt = document.getElementById("fBotao");
-    var nome = document.getElementById("fNome").value.trim();
-    var zap = document.getElementById("fZap").value.replace(/\D/g, "");
-    erro.hidden = true;
-    if(nome.length < 2){ erro.textContent = "Escreva seu nome."; erro.hidden = false; return; }
-    if(/^55\d{10,11}$/.test(zap)){ zap = zap.slice(2); }
-    if(!/^[1-9][1-9]\d{8,9}$/.test(zap)){ erro.textContent = "Confira o WhatsApp: DDD e número, com 10 ou 11 dígitos (ex.: 11 90000-0000). Você digitou " + zap.length + "."; erro.hidden = false; document.getElementById("fZap").focus(); return; }
-    var corpo = {acao: "lead", isca: ISCA, publico: "aberto", nome: nome, whatsapp: zap,
-      area: document.getElementById("fArea").value, tamanho: document.getElementById("fTam").value,
-      visitante: visitante, origem: ORIG, utm: utmLimpa(), site: document.getElementById("fSite").value,
-      resumo: {estudo: "teses por área do direito 2026", quer_falar: true, cta: "formulario_fim"}};
-    bt.disabled = true; bt.textContent = "Enviando...";
-    var feito = function(){ ls("teses_dados", JSON.stringify({nome: corpo.nome, whatsapp: corpo.whatsapp, area: corpo.area, tamanho: corpo.tamanho})); evento("cadastro"); document.getElementById("fOk").hidden = false; document.getElementById("form").hidden = true; };
-    if(ENSAIO){ feito(); return; }
-    fetch(EDGE, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corpo)})
-      .then(function(r){ if(r.ok){ feito(); return; } return r.json().catch(function(){ return {}; }).then(function(j){ throw new Error(j && j.erro ? j.erro : ""); }); })
-      .catch(function(err){ bt.disabled = false; bt.textContent = "Quero falar com o time da Impacto"; erro.textContent = (err && err.message) ? err.message : "Não consegui enviar agora. Confira sua internet e tente de novo."; erro.hidden = false; });
-  });
 
   // Calculadora da tese
   var sel = document.getElementById("cTese");
