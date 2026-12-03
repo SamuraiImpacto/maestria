@@ -704,8 +704,8 @@ select optgroup{color:var(--accent);font-style:normal}
     <div class="fim-cta fim-form" id="liberar">
       <p class="eyebrow">Próximo passo</p>
       <h3>Quer essas teses rodando no seu escritório?</h3>
-      <p>Responda 5 perguntas rápidas e agende o seu Diagnóstico Digital com o time da Impacto.</p>
-      <a class="btn btn-diag" id="ctaDiagForm" href="https://analise.impactomarketingjuridico.com.br/formulario?utm_source=estudoteses&amp;utm_medium=isca&amp;utm_campaign=estudo-teses-2026&amp;utm_content=proximo-passo">Quero meu Diagnóstico Digital</a>
+      <p>Responda algumas perguntas rápidas e o time da Impacto te chama para montar o seu plano.</p>
+      <a class="btn btn-diag" id="ctaDiagForm" href="https://form.respondi.app/2cNYE9AQ?origem_conversao=estudo_teses&amp;cta=proximo-passo">Quero falar com a Impacto</a>
       <p class="fim-ou">Prefere que a gente te chame? Deixe seu WhatsApp:</p>
       <form id="form" novalidate>
         <label>Seu nome<input id="fNome" autocomplete="name" maxlength="120" placeholder="Como você se chama"></label>
@@ -1139,22 +1139,20 @@ const ESPACO = {"uf":{
   var areaQ = (q.get("area") || "").toLowerCase();
   desenharArea(AREAS_DADOS[areaQ] ? areaQ : Object.keys(AREAS_DADOS)[0]);
   (function(){ var h = location.hash; if(!LIBERADO || h.indexOf("#tese-") !== 0){ return; } Object.keys(AREAS_DADOS).forEach(function(s){ var pre = "#tese-" + s + "-"; if(h.indexOf(pre) === 0){ try{ history.replaceState({tese: [s, h.slice(pre.length)]}, "", h); }catch(e){} abrirTese(s, h.slice(pre.length), null, true); } }); })();
-  // Todo botão de "quero" leva ao formulário de qualificação da Impacto (Diagnóstico Digital).
-  // Repassa as UTMs de quem chegou (anúncio, bio, grupo); sem UTM, a visita é marcada como da isca.
-  // utm_content diz qual botão foi clicado (proximo-passo, tese_<area>_<id>, anuncio_<id>).
+  // Todo botão de "quero" leva ao formulário da Impacto no Respondi, no mesmo padrão das outras iscas:
+  // repassa as UTMs de quem chegou (e gclid/fbclid) como vieram, mais origem_conversao e o botão clicado (cta).
   function linkDiagnostico(botao){
-    var u = utmLimpa(), p = new URLSearchParams();
-    p.set("utm_source", u.utm_source || trk.o || "estudoteses");
-    p.set("utm_medium", u.utm_medium || "isca");
-    p.set("utm_campaign", u.utm_campaign || "estudo-teses-2026");
-    p.set("utm_content", "estudoteses_" + botao + (u.utm_content ? "_" + u.utm_content : ""));
-    if(u.utm_term){ p.set("utm_term", u.utm_term); }
-    return "https://analise.impactomarketingjuridico.com.br/formulario?" + p.toString();
+    var p = new URLSearchParams();
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","gclid","fbclid"].forEach(function(k){ if(trk[k]){ p.set(k, trk[k]); } });
+    p.set("origem_conversao", "estudo_teses");
+    p.set("cta", botao);
+    if(window.fbq){ try{ fbq("trackCustom", "CliqueFormularioIsca", {isca: "estudo_teses"}); }catch(e){} }
+    return "https://form.respondi.app/2cNYE9AQ?" + p.toString();
   }
   (function(){
     var a = document.getElementById("ctaDiagForm"); if(!a){ return; }
-    a.href = linkDiagnostico("proximo-passo");
-    a.addEventListener("click", function(){ evento("diagnostico"); });
+    var fbqAntes = window.fbq; window.fbq = null; a.href = linkDiagnostico("proximo-passo"); window.fbq = fbqAntes;
+    a.addEventListener("click", function(){ evento("diagnostico"); if(window.fbq){ try{ fbq("trackCustom", "CliqueFormularioIsca", {isca: "estudo_teses"}); }catch(e){} } });
   })();
   var form = document.getElementById("form"), comecou = false;
   form.addEventListener("input", function(){ if(!comecou){ comecou = true; evento("comecou"); } });
