@@ -969,7 +969,7 @@ const ESPACO = {"uf":{
     var cta = el("div", "tese-cta");
     cta.appendChild(el("p", "eyebrow", "Próximo passo"));
     cta.appendChild(el("h2", "", "Quer " + t.nome + " rodando no seu escritório?"));
-    cta.appendChild(el("p", "", "A gente monta a campanha, o criativo e o atendimento dessa tese com você. Clique e o time da Impacto te chama no WhatsApp."));
+    cta.appendChild(el("p", "", "A gente monta com você o anúncio completo, o criativo e o atendimento dessa tese. Clique e o time da Impacto te chama no WhatsApp."));
     var bz = el("button", "btn", "Quero essa tese no meu escritório"); bz.type = "button"; bz.addEventListener("click", function(){ quererFalar(t.nome, "tese_" + A.slug + "_" + t.id, bz); }); cta.appendChild(bz);
     w.appendChild(cta);
     var lista = A.teses.slice().sort(function(a, b){ return a.posicao - b.posicao; });
@@ -1057,7 +1057,7 @@ const ESPACO = {"uf":{
       var resto = el("div", "lista ad-resto"); resto.appendChild(el("h5", "", "O resto do anúncio a gente monta com você"));
       var u = el("ul"); ["A copy completa, na versão explicativa e na direta", "O público e o raio certos para a sua cidade", "Os criativos que estão rodando agora nos escritórios que a gente acompanha", "A verba e o ajuste semana a semana pelo custo por contrato"].forEach(function(x){ u.appendChild(el("li", "", x)); }); resto.appendChild(u);
       resto.appendChild(el("p", "note", "É esse ajuste fino que separa o anúncio que traz cliente do anúncio que traz curioso."));
-      var bt = el("button", "btn", "Quero esse anúncio rodando no meu escritório"); bt.type = "button"; bt.addEventListener("click", function(){ quererFalar("o anúncio de " + t.nome, "anuncio_" + t.id, bt); }); resto.appendChild(bt);
+      // Sem botão aqui: o anúncio é a última seção, e o pedido único fica no "Próximo passo" logo abaixo.
       inf.appendChild(resto);
       d.appendChild(inf); return d;
     }
