@@ -22,11 +22,11 @@ window.MAESTRIA_GUIA = {
    },
    {
     "c": "configurar-revisor",
-    "d": "Treina o revisor de peças com os critérios do PRÓPRIO advogado: lê 2 ou 3 peças que ele considera impecáveis, entrevista curta sobre o que ele sempre confere, e salva o checklist vivo do escritório. Roda uma vez; o /revisar-peca usa pra sempre."
+    "d": "Treina o revisor de peças com os critérios do PRÓPRIO advogado: lê 2 ou 3 peças que ele considera impecáveis, entrevista curta sobre o que ele sempre confere, e salva o checklist vivo do escritório. Roda uma vez; o /revisar-peca usa para sempre."
    },
    {
     "c": "contribuir-banco-peticoes",
-    "d": "Cliente doa modelos próprios pro Banco de Petições (modelos externos). Sanitização automática + envio pro cofre central de modelos. Voluntário, com benefício combinado."
+    "d": "Cliente doa modelos próprios para o Banco de Petições (modelos externos). Sanitização automática + push para o cofre central de modelos. Voluntário, com benefício combinado."
    },
    {
     "c": "menos-perguntas",
@@ -34,7 +34,7 @@ window.MAESTRIA_GUIA = {
    },
    {
     "c": "modo-teste",
-    "d": "Cria um CASO DEMO 100% fictício (cliente, CNIS, laudo, carta de concessão do INSS) pra você experimentar a MaestrIA de ponta a ponta sem usar dado de cliente real. Ideal pra testar, treinar a equipe ou gravar demonstração. Tudo marcado como FICTÍCIO."
+    "d": "Cria um CASO DEMO 100% fictício (cliente, CNIS, laudo, carta de concessão do INSS) para você experimentar a MaestrIA de ponta a ponta sem usar dado de cliente real. Ideal para testar, treinar a equipe ou gravar demonstração. Tudo marcado como FICTÍCIO."
    },
    {
     "c": "nova-peticao",
@@ -75,6 +75,18 @@ window.MAESTRIA_GUIA = {
    {
     "c": "nova-acao",
     "d": "Conduz intake e gera petição inicial de ação de consumidor (vício, propaganda, cobrança indevida)."
+   },
+   {
+    "c": "plano-superendividamento",
+    "d": "Mede se o mínimo existencial do cliente está comprometido e monta o plano de pagamento do superendividamento (consensual, art. 104-A, e compulsório, art. 104-B do CDC), credor por credor."
+   },
+   {
+    "c": "repeticao-indebito",
+    "d": "Calcula a repetição do indébito do consumidor, simples ou em dobro item a item (CDC, art. 42, parágrafo único, e Tema 929 do STJ), com correção e juros da Lei 14.905/2024, e entrega a memória para a inicial ou o cumprimento."
+   },
+   {
+    "c": "triagem-consumidor",
+    "d": "Primeiro atendimento do caso de consumo. Transforma a queixa do cliente em tese, confere prazo (decadência e prescrição), escolhe entre consumidor.gov.br, Juizado Especial ou Justiça Comum, lista os documentos e indica a peça e o cálculo certos."
    }
   ]
  },
@@ -153,6 +165,10 @@ window.MAESTRIA_GUIA = {
     "d": "Calcula a revisional de um contrato bancário, da taxa cobrada ao valor da causa, com a taxa média do Banco Central buscada na fonte."
    },
    {
+    "c": "calculo-rmc",
+    "d": "Calcula o cartão consignado (RMC e RCC) e o consignado não contratado nos três cenários que o STJ vai escolher no Tema 1414."
+   },
+   {
     "c": "cumprimento-revisional-calculo",
     "d": "Monta o demonstrativo do art. 524 do CPC no cumprimento da revisional, aplicando o que o título mandou sobre as parcelas efetivamente pagas."
    },
@@ -166,6 +182,42 @@ window.MAESTRIA_GUIA = {
    }
   ]
  },
+ "calculo-familia": {
+  "funcoes": [
+   {
+    "c": "atualizar-indices",
+    "d": "Baixa do Banco Central as séries oficiais usadas nos cálculos de família (INPC, IPCA, salário mínimo e taxa legal)."
+   },
+   {
+    "c": "calcular-debito",
+    "d": "Calcula o débito de pensão alimentícia mês a mês, separa o que vai pelo rito da prisão e o que vai pela penhora, corrige, põe juros, avisa prescrição e gera a planilha .xlsx para juntar na execução."
+   },
+   {
+    "c": "calcular-heranca",
+    "d": "Calcula meação e quinhão de cada herdeiro (sucessão legítima), diz a via do inventário (escritura, arrolamento ou comum) e gera a planilha do plano de partilha."
+   },
+   {
+    "c": "simular-itcmd",
+    "d": "Simula o ITCMD (imposto sobre herança) por herdeiro, com a regra do estado, avisando quando a tabela do estado ainda não foi conferida na lei."
+   }
+  ]
+ },
+ "calculo-penal": {
+  "funcoes": [
+   {
+    "c": "calcular-execucao",
+    "d": "Datas de progressão de regime e de livramento condicional pela lei do tempo do crime, com remição, detração, falta grave e término da pena."
+   },
+   {
+    "c": "calcular-pena",
+    "d": "Dosimetria nas três fases do art. 68 do CP, concurso de crimes, regime inicial, substituição e sursis, com memória de cálculo."
+   },
+   {
+    "c": "calcular-prescricao",
+    "d": "Prescrição da pretensão punitiva (em abstrato, retroativa e intercorrente) e executória, intervalo por intervalo, com o último dia de cada prazo."
+   }
+  ]
+ },
  "calculo-previdenciario": {
   "funcoes": [
    {
@@ -174,7 +226,7 @@ window.MAESTRIA_GUIA = {
    },
    {
     "c": "calcular-atrasados",
-    "d": "Calcula valores atrasados do benefício previdenciário (RMI × meses devidos) com correção monetária (INPC/IPCA-E até 11/2021) e juros por faixa de mora (1% am até 06/2009, poupança de 07/2009 a 11/2021, Selic exclusiva a partir de 12/2021)."
+    "d": "Calcula valores atrasados do benefício previdenciário (RMI × meses devidos) com correção monetária (INPC/IPCA-E até 11/2021) e juros por faixa de mora (1% am até 06/2009, poupança de 07/2009 a 11/2021, Selic exclusiva acumulada de forma simples de 12/2021 a 08/2025 e, daí em diante, INPC mais tax..."
    },
    {
     "c": "calcular-auxilio-acidente",
@@ -270,28 +322,80 @@ window.MAESTRIA_GUIA = {
   "funcoes": [
    {
     "c": "responder-apf",
-    "d": "Conduz intake do auto de prisão em flagrante e gera resposta com pedido de relaxamento, liberdade provisória ou medida cautelar diversa."
+    "d": "Conduz o intake do auto de prisão em flagrante e gera o pedido de relaxamento, liberdade provisória ou cautelares diversas para a audiência de custódia, com a lei de 2025 e 2026."
+   },
+   {
+    "c": "revogar-preventiva",
+    "d": "Pedido de revogação ou substituição da prisão preventiva (CPP, art. 316), inclusive pela falta de revisão em 90 dias."
    }
   ]
  },
  "defesa-trabalhista-empresa": {
   "funcoes": [
    {
+    "c": "auto-infracao-mte",
+    "d": "Defesa e recurso contra auto de infração da fiscalização do trabalho. Prazo de 10 dias, dupla visita da ME e EPP, vícios do auto, pagar com 50% de desconto ou recorrer sem depósito (Súmula Vinculante 21)."
+   },
+   {
+    "c": "jornada-ec141",
+    "d": "Consultoria preventiva para a empresa cliente se adequar à EC 141/2026 (42 horas em 16/12/2026, 40 horas em 16/12/2027, dois repousos semanais). Diagnóstico por escala, custo de não adequar e plano de ação em Word."
+   },
+   {
     "c": "nova-defesa",
     "d": "Conduz intake da reclamatória e gera análise de defesa focada em proteção empresarial."
+   },
+   {
+    "c": "provisao",
+    "d": "Provisão de passivo trabalhista pedido a pedido (provável, possível, remoto) para o balanço da empresa, com motor testado, prescrição a favor da empresa, encargos e depósito recursal."
+   },
+   {
+    "c": "terceirizacao-pj",
+    "d": "Revisão de terceirização e de contratos com pessoa jurídica ou autônomo. Aplica o Tema 725 do STF e a Lei 6.019/1974, mostra o estado do Tema 1.389 (pejotização) no dia e aponta os sinais de vínculo que a empresa precisa corrigir."
    }
   ]
  },
  "defesa-tributaria-administrativa": {
   "funcoes": [
    {
+    "c": "calcular-debito",
+    "d": "Atualiza débito federal em atraso (multa de mora ou de ofício com redução, juros Selic) e indébito para restituir ou compensar, com a série oficial e a mesma conta do Sicalc da Receita."
+   },
+   {
+    "c": "exclusao-simples",
+    "d": "Termo de exclusão do Simples Nacional. Separa o caso de débito (regularizar em 90 dias e ficar) das demais hipóteses (impugnar em 20 dias úteis no federal), calcula prazos e gera a peça."
+   },
+   {
+    "c": "execucao-fiscal",
+    "d": "Empresa citada em execução fiscal. Mede o prazo, testa prescrição e nulidade da CDA, escolhe entre exceção de pré-executividade e embargos, cuida da garantia e do redirecionamento ao sócio, e gera a peça em Word."
+   },
+   {
     "c": "impugnar-auto",
     "d": "Conduz intake do auto de infração e gera impugnação administrativa fundamentada."
+   },
+   {
+    "c": "prescricao",
+    "d": "Decadência, prescrição e prescrição intercorrente do crédito tributário, calculadas por datas no motor testado, com linha do tempo e a regra de cada data."
+   },
+   {
+    "c": "reforma-tributaria",
+    "d": "Consultoria ao empresário de pequena e média empresa sobre a transição da Reforma Tributária (IBS e CBS) em 2026 e 2027. Só o que está conferido na Constituição, na LC 214/2025 e em ato oficial; o resto fica marcado."
+   },
+   {
+    "c": "transacao",
+    "d": "Parcelamento e transação de dívida com a União (PGFN e Receita). Mostra o que a Lei 13.988/2020 permite, o edital vigente conferido, o que o cliente renuncia ao aderir e o que acontece se atrasar."
    }
   ]
  },
  "distrato-imobiliario": {
   "funcoes": [
+   {
+    "c": "calcular-atraso-obra",
+    "d": "Calcula a indenização pelo atraso na entrega do imóvel na planta (Lei 4.591/1964, art. 43-A, § 2º) e a alternativa pelo valor locativo (STJ, Tema 996)."
+   },
+   {
+    "c": "calcular-distrato",
+    "d": "Calcula quanto o comprador recebe de volta no distrato ou na resolução (Lei 13.786/2018, incorporação com ou sem afetação, loteamento, contrato anterior à lei, culpa do vendedor) e em que prazo."
+   },
    {
     "c": "nova-acao",
     "d": "Gera petição de distrato, resolução, vícios construtivos ou restituição."
@@ -310,7 +414,11 @@ window.MAESTRIA_GUIA = {
   "funcoes": [
    {
     "c": "impetrar-hc",
-    "d": "Conduz intake e gera impetração de habeas corpus liberatório, preventivo ou trancamento."
+    "d": "Conduz o intake e gera a impetração de habeas corpus liberatório, preventivo, de trancamento ou contra excesso de prazo, com competência e súmulas conferidas."
+   },
+   {
+    "c": "recurso-ordinario-hc",
+    "d": "Recurso ordinário ao STJ contra acórdão do TJ ou TRF que denegou habeas corpus (CF, art. 105, II, a; 5 dias, Lei 8.038/1990, art. 30)."
    }
   ]
  },
@@ -338,11 +446,31 @@ window.MAESTRIA_GUIA = {
    }
   ]
  },
+ "inventario-sucessoes": {
+  "funcoes": [
+   {
+    "c": "novo-inventario",
+    "d": "Abre um caso de inventário. Lê a pasta do cliente, monta a ficha, decide e explica a via (escritura, arrolamento, inventário comum ou alvará), lista os documentos que faltam, alerta prazo e multa do ITCMD e calcula quinhões e ITCMD pelo motor de família."
+   },
+   {
+    "c": "peticao-inventario",
+    "d": "Gera no timbrado do escritório a peça do inventário: abertura judicial com nomeação de inventariante, arrolamento sumário com plano de partilha, minuta de escritura extrajudicial, primeiras declarações ou alvará da Lei 6.858/1980. Usa a análise do /novo-inventario."
+   }
+  ]
+ },
  "locacao-residencial": {
   "funcoes": [
    {
+    "c": "calcular-debito-locaticio",
+    "d": "Calcula o débito de aluguel, encargos ou cota condominial com correção, juros e multa, e o valor para purga da mora. Gera o demonstrativo discriminado que a inicial exige."
+   },
+   {
     "c": "nova-acao",
     "d": "Conduz intake de ação locatícia (despejo, cobrança, revisional, renovatória)."
+   },
+   {
+    "c": "reajustar-aluguel",
+    "d": "Calcula os reajustes anuais do aluguel pelo índice do contrato e as diferenças entre o que foi cobrado e o que era devido."
    }
   ]
  },
@@ -457,6 +585,10 @@ window.MAESTRIA_GUIA = {
     "d": "Constrói o Manual de Tom de Voz do advogado a partir de textos REAIS dele + entrevista guiada. Vira a voz de todo conteúdo gerado pela skill; reels, carrosséis, estáticos, artigos e calendário saem com a cara do advogado, não com cara de IA."
    },
    {
+    "c": "trocar-marca",
+    "d": "Cadastra mais de uma marca na mesma licença (escritório, mentoria, outro projeto), cada uma com cores, logo, fotos, tom de voz, personas, FLG e pastas próprias, e troca a marca com que você está trabalhando. Marca que não é de advocacia sai sem os avisos da OAB."
+   },
+   {
     "c": "video-pje",
     "d": "Prepara vídeo para juntar no PJe. Converte o vídeo do celular (inclusive iPhone e HDR) para MP4 comum e divide em partes abaixo do limite do tribunal, sem cortar nada. Entrega um LEIA-ME com o trecho e o código de conferência de cada parte, e uma sugestão de texto para a petição."
    }
@@ -464,6 +596,14 @@ window.MAESTRIA_GUIA = {
  },
  "pensao-alimenticia": {
   "funcoes": [
+   {
+    "c": "atualizar-indices",
+    "d": "Baixa do Banco Central as séries oficiais usadas nos cálculos de família (INPC, IPCA, salário mínimo e taxa legal)."
+   },
+   {
+    "c": "calcular-debito",
+    "d": "Calcula o débito de pensão alimentícia mês a mês, separa o que vai pelo rito da prisão e o que vai pela penhora, corrige, põe juros, avisa prescrição e gera a planilha .xlsx para juntar na execução."
+   },
    {
     "c": "nova-acao",
     "d": "Gera ação de alimentos, revisional, exoneração ou execução, conforme escolha."
@@ -498,7 +638,7 @@ window.MAESTRIA_GUIA = {
   "funcoes": [
    {
     "c": "gerar-quesitos",
-    "d": "Gera lista de quesitos pra perícia médica, social, insalubridade ou engenharia."
+    "d": "Gera lista de quesitos para perícia médica, social, insalubridade ou engenharia."
    },
    {
     "c": "meus-peritos",
@@ -506,7 +646,7 @@ window.MAESTRIA_GUIA = {
    },
    {
     "c": "preparar-pericia",
-    "d": "Gera o guia de preparação do CLIENTE pra perícia médica (INSS ou judicial) e pra avaliação social do BPC: o que será avaliado, documentos a levar, direitos do periciando. Em linguagem de leigo, entregue em Word pro advogado mandar. Orientação informativa; JAMAIS coaching de simulação."
+    "d": "Gera o guia de preparação do CLIENTE para perícia médica (INSS ou judicial) e para avaliação social do BPC: o que será avaliado, documentos a levar, direitos do periciando. Em linguagem de leigo, entregue em Word para o advogado mandar. Orientação informativa; JAMAIS coaching de simulação."
    },
    {
     "c": "radar-juridico",
@@ -559,6 +699,10 @@ window.MAESTRIA_GUIA = {
    {
     "c": "revisional",
     "d": "Monta a petição inicial da ação revisional de contrato bancário, no caminho com contrato ou no caminho sem contrato."
+   },
+   {
+    "c": "triagem-bancaria",
+    "d": "Primeiro atendimento bancário. Ouve o sintoma do cliente, descobre a tese, avisa o prazo e diz quais documentos pedir e qual peça usar."
    }
   ]
  }
