@@ -333,7 +333,7 @@ const NOME_AREA = {
   prev: "Previdenciário", trab: "Trabalhista", marketing: "Marketing jurídico",
   bancario: "Revisional bancária",
   familia: "Família", consumidor: "Consumidor", criminal: "Criminal",
-  saude: "Saúde", tributario: "Tributário", imob: "Imobiliário",
+  saude: "Saúde", tributario: "Tributário", imob: "Imobiliário", imobiliario: "Imobiliário",
   empresarial: "Empresarial", universal: "Serve para qualquer área",
 };
 function rotuloArea(a) {
