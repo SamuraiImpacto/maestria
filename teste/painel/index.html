@@ -65,6 +65,13 @@
   @keyframes entra{from{opacity:0;transform:translateY(6px)}}
   @media (prefers-reduced-motion:reduce){.esqueleto,.entra{animation:none}}
   :focus-visible{outline:2px solid var(--red-ink);outline-offset:3px}
+  .tabela-rolagem{overflow-x:auto}
+  table.criativos{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+  table.criativos th,table.criativos td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.criativos th:first-child,table.criativos td:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere}
+  table.criativos th{color:var(--muted);font-weight:700;font-size:.82rem}
+  table.criativos td.comprou{color:var(--green);font-weight:700}
+  table.criativos .pct{color:var(--muted);font-size:.8rem;margin-left:4px}
 </style>
 
 <div class="wrap">
@@ -101,6 +108,10 @@
       <div class="bloco"><h2>O caminho até a compra</h2><div id="funil"></div></div>
     </div></section>
     <section>
+      <h2>Funil por criativo do anúncio (utm_content, 30 dias)</h2>
+      <div class="bloco tabela-rolagem"><div id="criativos"></div></div>
+    </section>
+    <section>
       <h2>Quem se cadastrou</h2>
       <div class="filtros" id="filtros"></div>
       <div id="pessoas"></div>
@@ -123,6 +134,31 @@
     comprou: "Comprou", usando: "Usando", instalou: "Instalou, ainda não usou", parado: "Ainda não instalou", fim: "Terminou sem comprar"
   };
   var dados = [], visitas = {}, raioX = [], filtro = "todos", relogio = null;
+  var criativos = [], criativosErro = "";
+
+  // Funil por criativo (03/12/2026): uma linha por utm_content, com a taxa sobre os cadastros.
+  function desenharCriativos() {
+    var cx = document.getElementById("criativos"); cx.innerHTML = "";
+    if (criativosErro) { cx.appendChild(el("p", "vazio", "Ainda não dá para ler o funil por criativo: " + criativosErro)); return; }
+    if (!criativos.length) { cx.appendChild(el("p", "vazio", "Nenhum cadastro com utm_content nos últimos 30 dias.")); return; }
+    var t = el("table", "criativos"), cab = el("tr");
+    ["Criativo", "Visitas", "Cadastros", "Instalou", "Usou", "Comprou", "Comprou em 7 dias"].forEach(function (x) { cab.appendChild(el("th", null, x)); });
+    var thead = el("thead"); thead.appendChild(cab); t.appendChild(thead);
+    var corpo = el("tbody");
+    criativos.forEach(function (c) {
+      var tr = el("tr");
+      tr.appendChild(el("td", null, c.criativo));
+      tr.appendChild(el("td", null, String(c.visitas)));
+      tr.appendChild(el("td", null, String(c.cadastros)));
+      [["instalou"], ["usou"], ["comprou", "comprou"], ["comprou_7d", "comprou"]].forEach(function (k) {
+        var td = el("td", k[1] || null, String(c[k[0]] || 0));
+        if (c.cadastros) td.appendChild(el("span", "pct", Math.round((c[k[0]] || 0) * 100 / c.cadastros) + "%"));
+        tr.appendChild(td);
+      });
+      corpo.appendChild(tr);
+    });
+    t.appendChild(corpo); cx.appendChild(t);
+  }
 
   function ler() { try { return localStorage.getItem(GUARDA) || localStorage.getItem(GUARDA_LISTA) || ""; } catch (e) { return ""; } }
   function gravar(v) { try { v ? localStorage.setItem(GUARDA, v) : localStorage.removeItem(GUARDA); } catch (e) {} }
@@ -182,6 +218,7 @@
         // Cadastros de mentira usados para provar a trava e o relógio (veio de: simulacao) não entram nos números.
         dados = (res.j.testes || []).filter(function (r) { return r.teste_origem !== "simulacao"; }).map(function (r) { r._s = situacao(r); return r; });
         visitas = res.j.visitas || {};
+        criativos = res.j.por_criativo || []; criativosErro = res.j.por_criativo_erro || "";
         // O cadastro fictício do ensaio de publicação não entra na conta.
         raioX = (res.j.raio_x || []).filter(function (r) { return r.origem !== "teste-publicacao"; });
         document.getElementById("quando-li").textContent = "Lido às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ". Atualiza sozinho a cada minuto.";
@@ -208,6 +245,7 @@
   }
 
   function desenhar(animar) {
+    desenharCriativos();
     var agora = Date.now(), n = dados.length;
     function conta(s) { return dados.filter(function (r) { return r._s === s; }).length; }
     var dia = dados.filter(function (r) { return r.teste_criado_em && agora - new Date(r.teste_criado_em).getTime() < 864e5; }).length;
