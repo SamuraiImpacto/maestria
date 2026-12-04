@@ -77,8 +77,13 @@
     obs.observe(alvo);
   }
 
-  /* Lead no envio do formulário de suporte. */
+  /* Lead no envio do formulário de suporte.
+     03/12/2026: a página que manda o Lead sozinha, só depois que o servidor aceita o cadastro e com
+     event_id (a /teste/), marca <html data-pixel-lead="manual">. Nela este Lead automático não dispara,
+     porque contaria envio com erro e duplicaria o Lead certo. As outras páginas seguem como antes. */
   function observarFormulario() {
+    var raiz = document.documentElement;
+    if (raiz && raiz.getAttribute("data-pixel-lead") === "manual") return;
     var forms = document.querySelectorAll("form");
     for (var i = 0; i < forms.length; i++) {
       forms[i].addEventListener("submit", function () {

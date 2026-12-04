@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-pixel-lead="manual">
 <meta charset="UTF-8">
 <script src="/js/pixel.js"></script>
+<script src="/js/rastreio-anuncio.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Teste por 7 dias, sem cartão, a MaestrIA da sua área com o Marketing: petição no seu timbrado, cálculo com memória aberta, jurisprudência conferida e conteúdo com a sua voz. Roda no seu computador, dentro do Claude.">
 <meta name="robots" content="noindex">
@@ -1990,6 +1991,15 @@
   // De onde a pessoa veio: /teste/?o=evento, ?o=grupo-melissa...
   var origem = "site";
   try { origem = (new URLSearchParams(location.search).get("o") || "site").slice(0, 60); } catch (e) {}
+  // Origem do anúncio (03/12/2026): UTM e fbclid do endereço, guardados nesta aba, e os cookies do pixel.
+  function rastreio() {
+    try {
+      return window.MaestriaRastreio ? window.MaestriaRastreio.coletar({
+        busca: location.search, armazem: window.sessionStorage, cookies: document.cookie
+      }) : {};
+    } catch (e) { return {}; }
+  }
+  var rastreioInicial = rastreio();
 
   // A barra de áreas leva junto o que veio no endereço (origem e campanha).
   try {
@@ -2010,7 +2020,9 @@
     if (local) return;
     try {
       fetch(EDGE, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ acao: "visita", evento: evento, origem: origem, visitante: visitante }) }).catch(function () {});
+        body: JSON.stringify({ acao: "visita", evento: evento, origem: origem, visitante: visitante,
+          utm_source: rastreioInicial.utm_source, utm_campaign: rastreioInicial.utm_campaign,
+          utm_content: rastreioInicial.utm_content }) }).catch(function () {});
     } catch (e) {}
   }
   contar("visita");
@@ -2040,13 +2052,19 @@
         nome: g("nome").value.trim(),
         email: g("email").value.trim(),
         whatsapp: zap.value, area: areaEscolhida(),
-        site: g("site").value, origem: origem
+        site: g("site").value, origem: origem,
+        // Lido de novo no envio: o cookie _fbp do pixel pode ter nascido depois da carga da página.
+        rastreio: rastreio(),
+        pagina: location.href.slice(0, 500)
       };
       if (!dados.area) { var sel = document.getElementById("area"); if (sel) sel.scrollIntoView({ behavior: "smooth" }); return mostrarErro("Escolha a sua área, logo acima."); }
       if (dados.nome.length < 3) return mostrarErro("Escreva o seu nome completo.");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(dados.email)) return mostrarErro("Confira o e-mail: ele parece incompleto.");
       if (zap.value.replace(/\D/g, "").length < 10) return mostrarErro("Confira o WhatsApp, com DDD.");
       carregando(true);
+      // O mesmo event_id vai no pixel e no servidor (API de Conversões): a Meta junta os dois num Lead só.
+      dados.event_id = window.MaestriaRastreio ? window.MaestriaRastreio.novoEventId()
+        : "lead-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
       fetch(EDGE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
@@ -2054,7 +2072,14 @@
           j = j || {};
           if (!j.ok) return mostrarErro(j.erro || "Não consegui liberar agora. Tente de novo em instantes.");
           // Cadastro feito: avisa o pixel, para a campanha otimizar por quem libera o teste.
-          try { if (window.fbq && j.token) fbq("track", "Lead", { content_name: "Teste 7 dias MaestrIA", content_category: origem }); } catch (e) {}
+          try {
+            if (window.fbq && j.token) {
+              fbq("track", "Lead", {
+                content_name: "Teste 7 dias MaestrIA", content_category: origem,
+                area: dados.area, utm_content: (dados.rastreio && dados.rastreio.utm_content) || undefined
+              }, { eventID: dados.event_id });
+            }
+          } catch (e) {}
           // Guarda o acesso desta aba: a área de membros abre já logada, sem digitar nada.
           if (j.token) { try { sessionStorage.setItem("maestria_membros", JSON.stringify({ token: j.token, cpf: j.contato || dados.email })); } catch (e) {} }
           var ate = j.vence_em ? new Date(j.vence_em).toLocaleDateString("pt-BR") : "";
