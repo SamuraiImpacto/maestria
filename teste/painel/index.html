@@ -72,6 +72,26 @@
   table.criativos th{color:var(--muted);font-weight:700;font-size:.82rem}
   table.criativos td.comprou{color:var(--green);font-weight:700}
   table.criativos .pct{color:var(--muted);font-size:.8rem;margin-left:4px}
+  /* Upgrade de 03/12/2026 (#208): recorte por período e turma, régua, busca e lista paginada. */
+  .barra-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:18px 0 0}
+  .barra-filtros .grupo{display:flex;align-items:center;gap:10px}
+  .barra-filtros .filtros{margin:0}
+  .rot{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .regua-estado{margin:0;font-size:.85rem;color:var(--muted)}
+  .regua-estado b{color:var(--txt)}
+  .regua-estado .on{color:var(--green)}
+  .regua-estado .off{color:var(--amber)}
+  .num small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+  .passo-taxa{color:var(--muted);font-size:.8rem}
+  .busca{display:block;margin:0 0 12px}
+  .busca input{width:100%;max-width:420px;background:var(--panel);color:var(--txt);border:1px solid var(--line-strong);border-radius:12px;padding:10px 14px;font:inherit;font-size:16px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .pessoa .msgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .pessoa .msg{font-size:.76rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+  .pessoa .criativo{color:var(--blue)}
+  .mais{display:block;margin:6px auto 0}
+  .barra .t i{transition:width .5s ease-out}
+  @media (prefers-reduced-motion:reduce){.barra .t i{transition:none}}
 </style>
 
 <div class="wrap">
@@ -101,6 +121,11 @@
     </header>
     <p class="quando-li" id="quando-li"></p>
     <p class="erro" id="erro" hidden></p>
+    <div class="barra-filtros" role="group" aria-label="Recorte do painel">
+      <div class="grupo"><span class="rot">Período</span><div class="filtros" id="f-periodo"></div></div>
+      <div class="grupo"><span class="rot">Turma</span><div class="filtros" id="f-turma"></div></div>
+      <p class="regua-estado" id="regua-estado"></p>
+    </div>
     <div class="numeros" id="numeros"></div>
     <section><div class="grade">
       <div class="bloco"><h2>Quem abriu a página (30 dias)</h2><div id="visitas"></div></div>
@@ -113,8 +138,10 @@
     </section>
     <section>
       <h2>Quem se cadastrou</h2>
+      <label class="busca"><span class="sr">Buscar</span><input id="busca" type="search" placeholder="Buscar por nome, e-mail ou criativo" autocomplete="off"></label>
       <div class="filtros" id="filtros"></div>
       <div id="pessoas"></div>
+      <button class="btn mais" id="mais" type="button" hidden>Mostrar mais</button>
     </section>
     <section>
       <h2 id="raio-titulo">Quem fez o Raio-X da marca</h2>
@@ -124,6 +151,7 @@
   </div>
 </div>
 
+<script src="/js/painel-teste.js"></script>
 <script>
 (function () {
   "use strict";
@@ -135,6 +163,9 @@
   };
   var dados = [], visitas = {}, raioX = [], filtro = "todos", relogio = null;
   var criativos = [], criativosErro = "";
+  // Upgrade de 03/12/2026 (#208): recorte, régua v2, busca e lista paginada.
+  var P = window.PainelTeste;
+  var periodo = "30", turma = "todas", busca = "", mostrando = 30, POR_PAGINA = 30, regua = null;
 
   // Funil por criativo (03/12/2026): uma linha por utm_content, com a taxa sobre os cadastros.
   function desenharCriativos() {
@@ -219,6 +250,7 @@
         dados = (res.j.testes || []).filter(function (r) { return r.teste_origem !== "simulacao"; }).map(function (r) { r._s = situacao(r); return r; });
         visitas = res.j.visitas || {};
         criativos = res.j.por_criativo || []; criativosErro = res.j.por_criativo_erro || "";
+        regua = res.j.regua || null;
         // O cadastro fictício do ensaio de publicação não entra na conta.
         raioX = (res.j.raio_x || []).filter(function (r) { return r.origem !== "teste-publicacao"; });
         document.getElementById("quando-li").textContent = "Lido às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ". Atualiza sozinho a cada minuto.";
@@ -244,9 +276,34 @@
     });
   }
 
+  // Lê a lista inteira de fora de desenhar(), que trabalha com a lista já recortada.
+  function todosOsDados() { return dados; }
+
+  function botoesDe(caixaId, opcoes, atual, mudar) {
+    var cx = document.getElementById(caixaId); cx.innerHTML = "";
+    Object.keys(opcoes).forEach(function (k) {
+      var b = el("button", "filtro", opcoes[k]); b.type = "button"; b.setAttribute("aria-pressed", String(atual === k));
+      b.addEventListener("click", function () { mudar(k); mostrando = POR_PAGINA; desenhar(true); });
+      cx.appendChild(b);
+    });
+  }
+
+  function desenharRecorte() {
+    botoesDe("f-periodo", P.PERIODOS, periodo, function (k) { periodo = k; });
+    botoesDe("f-turma", P.TURMAS, turma, function (k) { turma = k; });
+    var re = document.getElementById("regua-estado"); re.innerHTML = "";
+    if (!regua) { re.textContent = "Régua v2 do follow-up: ainda não publicada no servidor."; return; }
+    re.appendChild(document.createTextNode("Régua v2 do follow-up: "));
+    re.appendChild(el("b", regua.ligada ? "on" : "off", regua.ligada ? "ligada" : "desligada"));
+    re.appendChild(document.createTextNode(" · turma nova desde " + new Date(regua.desde).toLocaleDateString("pt-BR")));
+  }
+
   function desenhar(animar) {
     desenharCriativos();
-    var agora = Date.now(), n = dados.length;
+    desenharRecorte();
+    var agora = Date.now(), corte = regua && regua.desde;
+    // Os números, o funil e a lista seguem o recorte de período e turma. As visitas vêm somadas de 30 dias.
+    var dados = P.filtrar(todosOsDados(), { periodo: periodo, turma: turma }, agora, corte), n = dados.length;
     function conta(s) { return dados.filter(function (r) { return r._s === s; }).length; }
     var dia = dados.filter(function (r) { return r.teste_criado_em && agora - new Date(r.teste_criado_em).getTime() < 864e5; }).length;
     var instalaram = dados.filter(function (r) { return r.primeira_ativacao_em; }).length;
@@ -268,26 +325,46 @@
     });
 
     var nums = document.getElementById("numeros"); nums.innerHTML = "";
-    [[abriram, "abriram a página"], [comecaram, "começaram a preencher"], [n, "cadastros"], [dia, "nas últimas 24 horas"], [instalaram, "instalaram"], [usaram, "começaram a usar"], [conta("parado"), "ainda não instalaram"], [conta("fim"), "terminaram sem comprar"], [compraram, "compraram", true]].forEach(function (x) {
-      var d = el("div", "num" + (x[2] ? " destaque" : "")); d.appendChild(el("b", null, x[0])); d.appendChild(el("span", null, x[1])); nums.appendChild(d);
+    // A pergunta dele (03/12): "quantos leads viram compra". Fica ao lado da contagem de compras.
+    [[abriram, "abriram a página (30 dias)"], [comecaram, "começaram a preencher"], [n, "cadastros"], [dia, "nas últimas 24 horas"], [instalaram, "instalaram", false, P.taxa(instalaram, n) + "% dos cadastros"], [usaram, "começaram a usar", false, P.taxa(usaram, n) + "% dos cadastros"], [conta("parado"), "ainda não instalaram"], [conta("fim"), "terminaram sem comprar"], [compraram, "compraram", true, P.taxa(compraram, n) + "% dos cadastros viraram compra"]].forEach(function (x) {
+      var d = el("div", "num" + (x[2] ? " destaque" : "")); d.appendChild(el("b", null, x[0])); d.appendChild(el("span", null, x[1]));
+      if (x[3] && n) d.appendChild(el("small", null, x[3]));
+      nums.appendChild(d);
     });
 
     var porOrigem = {};
     dados.forEach(function (r) { var o = r.teste_origem || "sem origem"; porOrigem[o] = (porOrigem[o] || 0) + 1; });
     barras(document.getElementById("origens"), Object.keys(porOrigem).map(function (k) { return [k, porOrigem[k]]; }).sort(function (a, b) { return b[1] - a[1]; }), n);
-    barras(document.getElementById("funil"), (n || abriram) ? [["Abriram a página", abriram], ["Começaram a preencher", comecaram], ["Cadastraram", n], ["Instalaram", instalaram], ["Compraram", compraram]] : [], Math.max(abriram, n));
+    // Funil com a passagem de uma etapa para a outra: mostra onde vaza.
+    var fu = document.getElementById("funil"); fu.innerHTML = "";
+    var etapas = P.passagem([["Abriram a página", abriram], ["Começaram a preencher", comecaram], ["Cadastraram", n], ["Instalaram", instalaram], ["Usaram", usaram], ["Compraram", compraram]]);
+    var topoFunil = Math.max(abriram, n);
+    if (!topoFunil) fu.appendChild(el("p", "vazio", "Sem dados ainda."));
+    else etapas.forEach(function (e) {
+      var bar = el("div", "barra");
+      bar.appendChild(el("span", null, e.nome));
+      var q = el("span", "q", String(e.qtd));
+      if (e.taxa !== null) q.appendChild(el("span", "passo-taxa", "  ·  " + e.taxa + "% da etapa anterior"));
+      bar.appendChild(q);
+      var t = el("span", "t"); var i = el("i"); i.style.width = Math.round(e.qtd * 100 / topoFunil) + "%"; t.appendChild(i); bar.appendChild(t);
+      fu.appendChild(bar);
+    });
 
     var fs = document.getElementById("filtros"); fs.innerHTML = "";
     [["todos", "Todos (" + n + ")"]].concat(Object.keys(SITUACOES).map(function (k) { return [k, SITUACOES[k] + " (" + conta(k) + ")"]; })).forEach(function (f) {
       var b = el("button", "filtro", f[1]); b.type = "button"; b.setAttribute("aria-pressed", String(filtro === f[0]));
-      b.addEventListener("click", function () { filtro = f[0]; desenhar(true); });
+      b.addEventListener("click", function () { filtro = f[0]; mostrando = POR_PAGINA; desenhar(true); });
       fs.appendChild(b);
     });
 
     var ps = document.getElementById("pessoas"); ps.innerHTML = "";
-    var lista = dados.filter(function (r) { return filtro === "todos" || r._s === filtro; });
-    if (!lista.length) ps.appendChild(el("p", "vazio", n ? "Ninguém nesta situação." : "Ninguém se cadastrou ainda."));
-    lista.forEach(function (r) {
+    var lista = P.filtrar(dados, { busca: busca }, agora, corte).filter(function (r) { return filtro === "todos" || r._s === filtro; });
+    if (!lista.length) ps.appendChild(el("p", "vazio", busca ? "Ninguém com essa busca." : n ? "Ninguém nesta situação." : "Ninguém se cadastrou neste recorte."));
+    // Lista paginada: desenha de 30 em 30, em vez dos 500 cartões de uma vez.
+    var maisBtn = document.getElementById("mais");
+    maisBtn.hidden = lista.length <= mostrando;
+    maisBtn.textContent = "Mostrar mais (" + (lista.length - Math.min(mostrando, lista.length)) + " restantes)";
+    lista.slice(0, mostrando).forEach(function (r) {
       var c = el("div", "pessoa" + (animar ? " entra" : ""));
       var topo = el("div", "topo");
       topo.appendChild(el("span", "nome", r.nome || "(sem nome)"));
@@ -304,6 +381,7 @@
       var area = String(r.plano || "").replace("pacote_", "").split("_").filter(function (x) { return x && x !== "marketing"; }).join(" + ");
       var partes = [r.email, area ? "área: " + area : "", r.teste_origem ? "veio de: " + r.teste_origem : ""].filter(Boolean).join("  ·  ");
       if (partes) m.appendChild(document.createTextNode((zap ? "  ·  " : "") + partes));
+      if (r.utm_content) { m.appendChild(document.createTextNode("  ·  criativo: ")); m.appendChild(el("span", "criativo", r.utm_content)); }
       c.appendChild(m);
 
       var linha = [];
@@ -318,7 +396,16 @@
         linha.push(falta > 1 ? "faltam " + falta + " dias de teste" : falta === 1 ? "termina em menos de 1 dia" : "terminou em " + new Date(r.expires_at).toLocaleDateString("pt-BR"));
       }
       if (r.ultima_ativacao_em && r._s !== "comprou") linha.push((r.teste_uso_em ? "último uso em " : "instalou em ") + new Date(r.ultima_ativacao_em).toLocaleDateString("pt-BR"));
+      var dc = P.diasDesdeContato(r, agora);
+      if (dc !== null && r._s !== "comprou") linha.push(dc === 0 ? "último contato hoje" : "último contato há " + dc + (dc === 1 ? " dia" : " dias"));
       c.appendChild(el("div", "meta", linha.join("  ·  ")));
+      // O que a pessoa já recebeu de nós, para não repetir nem atropelar.
+      var msgs = P.mensagens(r);
+      if (msgs.length) {
+        var mx = el("div", "msgs");
+        msgs.forEach(function (x) { mx.appendChild(el("span", "msg", x.rotulo + " · " + new Date(x.em).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }))); });
+        c.appendChild(mx);
+      }
       ps.appendChild(c);
     });
 
@@ -363,6 +450,12 @@
   });
   document.getElementById("chave").addEventListener("keydown", function (e) { if (e.key === "Enter") document.getElementById("entrar").click(); });
   document.getElementById("atualizar").addEventListener("click", function () { carregar(); });
+  document.getElementById("mais").addEventListener("click", function () { mostrando += POR_PAGINA; desenhar(false); });
+  var esperaBusca = null;
+  document.getElementById("busca").addEventListener("input", function (e) {
+    clearTimeout(esperaBusca);
+    esperaBusca = setTimeout(function () { busca = e.target.value; mostrando = POR_PAGINA; desenhar(false); }, 200);
+  });
   document.getElementById("sair").addEventListener("click", function () { gravar(""); dados = []; entrada(); });
   carregar();
   relogio = setInterval(function () { if (!document.hidden && ler() && !document.getElementById("painel").hidden) carregar(true); }, 60000);
