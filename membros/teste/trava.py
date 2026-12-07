@@ -214,10 +214,71 @@ def gancho():
     return 0
 
 
+def caminho_curto(p):
+    """No Windows, o nome curto (8.3) do caminho: sem espaço e sem acento, então dispensa aspas."""
+    try:
+        import ctypes
+        buf = ctypes.create_unicode_buffer(1024)
+        n = ctypes.windll.kernel32.GetShortPathNameW(str(p), buf, 1024)
+        if 0 < n < 1024:
+            return buf.value
+    except Exception:
+        pass
+    return str(p)
+
+
+def tem_git_bash():
+    """O Claude Code no Windows roda os ganchos no Git Bash quando ele existe; sem ele, no PowerShell."""
+    if os.environ.get("CLAUDE_CODE_GIT_BASH_PATH") and Path(os.environ["CLAUDE_CODE_GIT_BASH_PATH"]).exists():
+        return True
+    for base in (os.environ.get("ProgramFiles"), os.environ.get("ProgramFiles(x86)"), os.environ.get("LOCALAPPDATA")):
+        if base and any((Path(base) / sub / "bin" / "bash.exe").exists() for sub in ("Git", "Programs/Git")):
+            return True
+    return False
+
+
 def comando_do_gancho():
-    py = sys.executable or "python3"
+    """Comando que funciona no shell que o Claude Code vai usar.
+
+    Furo de 07/12/2026: o comando antigo começava com aspas ("C:/.../python.exe" ...). No Git Bash isso roda,
+    mas num Windows sem Git Bash o Claude Code usa o PowerShell, que lê o texto entre aspas como uma frase e
+    não como um programa: o gancho dava erro e travava as ferramentas do advogado. Agora, no Windows, o
+    caminho vai no nome curto, com barras normais e sem aspas, o que roda igual no Git Bash, no PowerShell
+    e no cmd. Se o nome curto não existir e houver espaço no caminho, usa o formato do shell da máquina.
+    """
+    py = Path(sys.executable or "python3")
     script = Path(__file__).resolve()
-    return f'"{py}" "{script}" gancho'
+    if os.name != "nt":
+        return f'"{py}" "{script}" gancho'
+    a = caminho_curto(py).replace("\\", "/")
+    b = caminho_curto(script).replace("\\", "/")
+    if " " not in a and " " not in b:
+        return f"{a} {b} gancho"
+    if tem_git_bash():
+        return f'"{a}" "{b}" gancho'
+    return f'& "{a}" "{b}" gancho'
+
+
+def gancho_funciona():
+    """Roda o gancho gravado do jeito que o Claude Code roda (Git Bash ou PowerShell), com um evento qualquer."""
+    import subprocess
+    dados = ler_json(SETTINGS) or {}
+    cmds = [h.get("command") for e in ("UserPromptSubmit", "PreToolUse") for g in (dados.get("hooks") or {}).get(e, [])
+            for h in g.get("hooks", []) if h.get("statusMessage") == MARCA]
+    if not cmds:
+        return False
+    if os.name != "nt":
+        shell = ["/bin/sh", "-c"]
+    elif tem_git_bash():
+        shell = ["bash", "-c"]
+    else:
+        shell = ["powershell", "-NoProfile", "-NonInteractive", "-Command"]
+    evento = json.dumps({"hook_event_name": "UserPromptSubmit", "prompt": "oi"})
+    try:
+        r = subprocess.run(shell + [cmds[0]], input=evento, capture_output=True, text=True, timeout=30)
+        return r.returncode == 0 and not r.stderr.strip()
+    except Exception:
+        return False
 
 
 def instalar():
@@ -229,19 +290,41 @@ def instalar():
         copia = SETTINGS.with_name("settings.json.antes-do-teste-" + datetime.now().strftime("%Y%m%d-%H%M%S"))
         shutil.copy2(SETTINGS, copia)
     hooks = dados.setdefault("hooks", {})
-    cmd = comando_do_gancho()
-    for evento, matcher in (("UserPromptSubmit", None), ("PreToolUse", MATCHER_FERRAMENTAS)):
-        lista = [g for g in hooks.get(evento, []) if MARCA not in json.dumps(g)]
-        grupo = {"hooks": [{"type": "command", "command": cmd, "timeout": 20, "statusMessage": MARCA}]}
-        if matcher:
-            grupo = {"matcher": matcher, **grupo}
-        lista.append(grupo)
-        hooks[evento] = lista
-    gravar_json(SETTINGS, dados)
+
+    def gravar(cmd):
+        for evento, matcher in (("UserPromptSubmit", None), ("PreToolUse", MATCHER_FERRAMENTAS)):
+            lista = [g for g in hooks.get(evento, []) if MARCA not in json.dumps(g)]
+            grupo = {"hooks": [{"type": "command", "command": cmd, "timeout": 20, "statusMessage": MARCA}]}
+            if matcher:
+                grupo = {"matcher": matcher, **grupo}
+            lista.append(grupo)
+            hooks[evento] = lista
+        gravar_json(SETTINGS, dados)
+
+    # Grava e já testa no shell da máquina. Se não rodar, tenta o outro formato sozinho:
+    # o advogado nunca precisa corrigir gancho na mão.
+    py, script = str(Path(sys.executable)).replace("\\", "/"), str(Path(__file__).resolve()).replace("\\", "/")
+    candidatos = [comando_do_gancho()]
+    if os.name == "nt":
+        candidatos += [f'"{py}" "{script}" gancho', f'& "{py}" "{script}" gancho']
+    funciona = False
+    for cmd in dict.fromkeys(candidatos):
+        gravar(cmd)
+        if gancho_funciona():
+            funciona = True
+            break
     conferido = ler_json(SETTINGS)
-    ok = all(MARCA in json.dumps(conferido["hooks"].get(e, [])) for e in ("UserPromptSubmit", "PreToolUse"))
-    print("Trava do teste instalada." if ok else "FALHOU: os ganchos não ficaram gravados.")
-    return 0 if ok else 1
+    gravado = all(MARCA in json.dumps(conferido["hooks"].get(e, [])) for e in ("UserPromptSubmit", "PreToolUse"))
+    if gravado and funciona:
+        print("Trava do teste instalada e testada.")
+        return 0
+    if gravado:
+        # Melhor tirar do que deixar um gancho quebrado travando o Claude da pessoa.
+        desinstalar()
+        print("FALHOU: o gancho não rodou neste computador e foi retirado. Peça um print no grupo da comunidade.")
+        return 1
+    print("FALHOU: os ganchos não ficaram gravados.")
+    return 1
 
 
 def desinstalar():
@@ -272,7 +355,9 @@ def main():
     if acao == "desinstalar":
         return desinstalar()
     pode, msg = situacao(forcar=True, versao="trava-conferir")
-    print(json.dumps({"licenca_de_teste": bool(licencas_de_teste()), "pode_usar": pode, "mensagem": msg}, ensure_ascii=False, indent=2))
+    teste = bool(licencas_de_teste())
+    print(json.dumps({"licenca_de_teste": teste, "pode_usar": pode, "gancho_funciona": gancho_funciona() if teste else None,
+                      "mensagem": msg}, ensure_ascii=False, indent=2))
     return 0
 
 
