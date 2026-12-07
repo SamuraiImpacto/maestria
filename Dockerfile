@@ -85,6 +85,8 @@ COPY cohort/ ./cohort/
 COPY iscas/ ./iscas/
 # Estudo de teses por área do direito (isca, 29/11/2026): sem este COPY a /teses/ não sobe.
 COPY teses/ ./teses/
+# Masterclass de vídeos com IA de 19/12/2026 (issue 212). Os vídeos da vitrine ficam fora do git.
+COPY masterclass/ ./masterclass/
 # O mesmo estudo no domínio da Impacto (estudoteses.impactomarketingjuridico.com.br), issue #181.
 COPY nginx-estudo-teses-impacto.conf /etc/nginx/conf.d/estudo-teses-impacto.conf
 
