@@ -132,6 +132,13 @@
   .faq details[open] summary::after{content:"–"}
   .faq p{margin-top:10px;color:var(--muted)}
 
+  .dor{padding-top:40px}
+  .lista-dor{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:12px;max-width:760px}
+  .lista-dor li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:16px 20px;font-size:17.5px}
+  .virada{margin-top:30px;font-family:var(--serif);font-weight:800;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.2;max-width:30ch}
+  .final{text-align:center;padding:80px 0 110px}
+  .final h2{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.08;max-width:22ch;margin:0 auto}
+  .final p{margin:18px auto 30px;color:var(--muted);max-width:52ch}
   footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted-2);font-size:14px}
   .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
 
@@ -151,8 +158,8 @@
 <header class="hero"><div class="wrap hero-grid">
   <div>
     <span class="eyebrow"><i></i>Ao vivo · sábado, 19/12 · 9h</span>
-    <h1 class="big">Vídeos que prendem o cliente, <span class="red">feitos com IA.</span></h1>
-    <p class="hero-sub">Em uma manhã, você vê <b>do roteiro ao vídeo pronto</b>: roteiro sem juridiquês, avatar com a sua voz, vídeo animado sem precisar gravar e a edição final. Com as ferramentas na tela e <b>quanto sai cada vídeo</b>.</p>
+    <h1 class="big">Você sabe que precisa aparecer. <span class="red">Só não consegue gravar.</span></h1>
+    <p class="hero-sub">Enquanto você trava na frente da câmera, outro advogado posta todo dia e fica com o cliente que podia ser seu. Em <b>uma manhã</b>, você aprende a fazer vídeo que prende, com IA, <b>aparecendo ou sem gravar nada</b>, e sai sabendo quanto custa cada um.</p>
     <div class="hero-cta">
       <a class="btn btn-red btn-lg" href="#ingresso">Quero meu lugar por R$ 97</a>
       <a class="btn btn-ghost btn-lg" href="#vitrine">Ver os vídeos</a>
@@ -165,10 +172,23 @@
   <div class="hero-video"><div class="tela" data-video="0"></div></div>
 </div></header>
 
+<section class="dor"><div class="wrap">
+  <span class="kicker reveal">Seja sincero</span>
+  <h2 class="sec reveal">Quantas dessas <span class="red">já aconteceram com você?</span></h2>
+  <ul class="lista-dor">
+    <li class="reveal">Abriu a câmera, gravou doze vezes e apagou todas.</li>
+    <li class="reveal">Não aguenta ouvir a própria voz no vídeo.</li>
+    <li class="reveal">Não tem tempo de gravar, nem dinheiro para pagar editor todo mês.</li>
+    <li class="reveal">Vê colega mais novo crescendo no Instagram e sente que está ficando para trás.</li>
+    <li class="reveal">Sabe muito de Direito, e quase ninguém fica sabendo.</li>
+  </ul>
+  <p class="virada reveal">Não é falta de talento. <span class="red">É falta de método.</span> E o método cabe numa manhã de sábado.</p>
+</div></section>
+
 <section id="vitrine"><div class="wrap centro">
-  <span class="kicker reveal">Feitos aqui, com o que você vai aprender</span>
-  <h2 class="sec reveal">Não é promessa. <span class="red">É o que a gente já está postando.</span></h2>
-  <p class="lead reveal">Cada vídeo abaixo foi feito com o método da Masterclass. Aperte o som.</p>
+  <span class="kicker reveal">Feitos com o método da Masterclass</span>
+  <h2 class="sec reveal">Nenhum desses vídeos <span class="red">precisou de câmera, estúdio ou editor.</span></h2>
+  <p class="lead reveal">Aperte o som. É isso que você vai sair fazendo, na sua área e com a sua cara.</p>
   <div class="vitrine" id="grade"></div>
 </div></section>
 
@@ -177,28 +197,28 @@
   <h2 class="sec reveal">Quatro horas. <span class="red">Um vídeo por dia</span> depois delas.</h2>
   <div class="blocos">
     <div class="bloco reveal"><span class="n">01</span><h3>Roteiro que prende sem juridiquês</h3><p>Gancho nos primeiros segundos, fala em "você", um artigo de lei no lugar certo e o fecho que faz comentar e salvar. Com a régua da OAB e o dado conferido na fonte.</p></div>
-    <div class="bloco reveal"><span class="n">02</span><h3>Seu avatar com a sua voz</h3><p>Das suas fotos ao avatar que fala por você: como travar o rosto, treinar a voz e gerar o vídeo sem parecer robô.</p></div>
-    <div class="bloco reveal"><span class="n">03</span><h3>Vídeo animado, sem precisar gravar</h3><p>O formato do bonequinho em 3D que está viralizando no Direito, montado dentro do Claude, com legenda palavra por palavra.</p></div>
+    <div class="bloco reveal"><span class="n">02</span><h3>Seu avatar falando por você</h3><p>Das suas fotos ao avatar que fala no seu lugar, com a sua voz ou com outra voz, se você preferir. Sem parecer robô.</p></div>
+    <div class="bloco reveal"><span class="n">03</span><h3>Vídeo animado, sem precisar gravar</h3><p>O formato do bonequinho em 3D que está viralizando no Direito, com legenda palavra por palavra e a voz que você escolher: a sua ou outras vozes prontas.</p></div>
     <div class="bloco reveal"><span class="n">04</span><h3>Edição e conferência</h3><p>Cortar pausa, tirar o efeito que incomoda, conferir antes de postar e montar o calendário da semana.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <span class="kicker reveal">Ferramentas e custo</span>
+  <span class="kicker reveal">Sem segredo na conta</span>
   <h2 class="sec reveal">Você sai sabendo <span class="red">o que usar e quanto gasta.</span></h2>
   <div class="ferr">
-    <div class="reveal"><b>Claude</b><span>Roteiro, edição e o vídeo animado</span></div>
-    <div class="reveal"><b>HeyGen</b><span>Avatar e voz</span></div>
-    <div class="reveal"><b>Gemini</b><span>Fotos do avatar com o seu rosto</span></div>
-    <div class="reveal"><b>MaestrIA</b><span>As skills que juntam tudo</span></div>
+    <div class="reveal"><b>Roteiro</b><span>O texto que prende, pronto em minutos</span></div>
+    <div class="reveal"><b>Avatar</b><span>Você na tela sem ligar a câmera</span></div>
+    <div class="reveal"><b>Voz</b><span>A sua ou outra, do jeito que preferir</span></div>
+    <div class="reveal"><b>Edição</b><span>Legenda, corte e conferência</span></div>
   </div>
-  <p class="custo reveal"><b>Custo por vídeo:</b> o Samurai abre a conta de cada ferramenta ao vivo e mostra quanto sai cada vídeo, do plano grátis ao pago.</p>
+  <p class="custo reveal"><b>Quais ferramentas e quanto sai cada vídeo:</b> o Samurai abre tudo ao vivo, só para quem estiver na sala. Ferramenta por ferramenta, com a conta na tela.</p>
 </div></section>
 
 <section><div class="wrap">
   <span class="kicker reveal">Como vai ser</span>
   <h2 class="sec reveal">Sábado, 19 de dezembro, <span class="red">às 9h.</span></h2>
-  <p class="lead reveal">Ao vivo, mão na massa. Se a turma precisar, a gente estende, com pausa para o almoço.</p>
+  <p class="lead reveal">Ao vivo, mão na massa, com tempo para perguntas. Se a turma precisar, a gente estende, com pausa para o almoço.</p>
   <div class="agenda reveal">
     <div><b>9h00</b><span>Os vídeos prontos e o que está funcionando agora</span></div>
     <div><b>9h20</b><span>Roteiro que prende sem juridiquês</span></div>
@@ -237,9 +257,16 @@
     <details class="reveal"><summary>Preciso saber editar vídeo?</summary><p>Não. A Masterclass parte do zero e mostra cada passo na tela.</p></details>
     <details class="reveal"><summary>Como funcionam os 2 acessos?</summary><p>Depois da compra, você informa o nome e o e-mail da segunda pessoa, e ela recebe o acesso dela.</p></details>
     <details class="reveal"><summary>Preciso aparecer no vídeo?</summary><p>Não. Você aprende os dois caminhos: o avatar com a sua voz e o vídeo animado, sem gravar.</p></details>
-    <details class="reveal"><summary>Vou precisar pagar ferramentas?</summary><p>Algumas têm plano grátis e outras são pagas. Na aula você vê quanto custa cada uma e quanto sai cada vídeo, para decidir com o número na mão.</p></details>
+    <details class="reveal"><summary>Vou precisar pagar ferramentas?</summary><p>Algumas têm plano grátis e outras são pagas. Na aula você vê quais são, quanto custa cada uma e quanto sai cada vídeo, para decidir com o número na mão.</p></details>
+    <details class="reveal"><summary>Posso usar outra voz que não seja a minha?</summary><p>Pode. Você aprende a fazer com a sua voz e também com outras vozes, para quem não gosta de se ouvir.</p></details>
     <details class="reveal"><summary>Os vídeos respeitam o Provimento 205 da OAB?</summary><p>Os roteiros passam pela régua da OAB e o dado jurídico é conferido na fonte oficial. A responsabilidade pelo que vai ao ar continua sendo do advogado.</p></details>
   </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2 class="reveal">Daqui a um ano, você vai desejar <span class="red">ter começado neste sábado.</span></h2>
+  <p class="reveal">O cliente que procura no celular escolhe quem ele já viu explicando. Que seja você.</p>
+  <a class="btn btn-red btn-lg reveal" href="#ingresso">Garantir meu lugar por R$ 97</a>
 </div></section>
 
 <footer><div class="wrap foot">
