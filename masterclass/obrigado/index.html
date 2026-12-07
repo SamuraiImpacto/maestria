@@ -76,7 +76,7 @@
 <main>
   <span class="selo sobe"><i></i>Compra confirmada</span>
   <h1 class="sobe d1">Você está dentro.<br><span class="red">Falta um passo.</span></h1>
-  <p class="lead sobe d2">A Masterclass é no <b>sábado, 19 de dezembro, às 9h</b>, ao vivo. Tudo sobre a aula (link da transmissão, avisos e material) vai sair no grupo de WhatsApp dos participantes.</p>
+  <p class="lead sobe d2">A Masterclass é no <b>sábado, 16 de janeiro, às 9h</b>, ao vivo. Tudo sobre a aula (link da transmissão, avisos e material) vai sair no grupo de WhatsApp dos participantes.</p>
 
   <section class="passo sobe d3">
     <span class="num">Último passo</span>
@@ -121,7 +121,7 @@
   <p class="rodape">MaestrIA · Samurai Lab</p>
 </main>
 <script>
-  /* Link de convite do grupo da Masterclass (19/12). O grupo exige aprovação do admin:
+  /* Link de convite do grupo da Masterclass (16/01/2027). O grupo exige aprovação do admin:
      o Samurai confere o número de cada pedido na lista de compras da Kiwify. */
   var GRUPO = "https://chat.whatsapp.com/KIpoolpFJ73EsBDQ3yamvP";
   var a = document.getElementById("grupo");
@@ -142,7 +142,7 @@
         if (!j.ok) throw new Error(j.erro || "Não deu certo. Tente de novo.");
         var n = dados.segundo_whatsapp.replace(/\D/g, ""); if (n.length <= 11) n = "55" + n;
         document.getElementById("nome-dois").textContent = dados.segundo_nome.split(" ")[0];
-        document.getElementById("mandar-dois").href = "https://wa.me/" + n + "?text=" + encodeURIComponent("Te coloquei na Masterclass de vídeos com IA do Samurai, sábado 19/12 às 9h. Entra no grupo por este link (a entrada é aprovada por ele): " + GRUPO);
+        document.getElementById("mandar-dois").href = "https://wa.me/" + n + "?text=" + encodeURIComponent("Te coloquei na Masterclass de vídeos com IA do Samurai, sábado 16/01 às 9h. Entra no grupo por este link (a entrada é aprovada por ele): " + GRUPO);
         fd.style.display = "none"; document.getElementById("ok-dois").classList.add("on");
       })
       .catch(function (err) { msg.textContent = err.message || "Não deu certo. Tente de novo."; b.disabled = false; b.textContent = "Enviar a segunda pessoa"; });
