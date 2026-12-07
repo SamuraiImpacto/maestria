@@ -66,6 +66,15 @@ for nome, ev in deixa:
     checar("deixa passar: " + nome, not t.eh_da_maestria(ev))
 checar("instalar grava o gancho com Read, Bash e PowerShell", all(x in t.MATCHER_FERRAMENTAS.split("|") for x in ("Skill", "Read", "Bash", "PowerShell")))
 
+# Furo de 07/12/2026: sem Git Bash o Claude Code roda o gancho no PowerShell, que não executa comando começando com aspas.
+if os.name == "nt":
+    import subprocess
+    cmd = t.comando_do_gancho()
+    checar("gancho no Windows não começa com aspas", not cmd.startswith('"'))
+    r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", cmd], input='{"hook_event_name": "UserPromptSubmit", "prompt": "oi"}',
+                       capture_output=True, text=True, timeout=60)
+    checar("gancho roda no PowerShell (Windows sem Git Bash)", r.returncode == 0 and not r.stderr.strip())
+
 # Parte 2: servidor de verdade, cadastro de mentira vencido
 token = os.environ.get("MAESTRIA_TOKEN_TRAVA", "").strip()
 if not token:
