@@ -84,14 +84,14 @@
   .tela.ok video{opacity:1}
   .tela .som{position:absolute;right:12px;bottom:12px;z-index:2;background:rgba(10,10,12,.75);border:1px solid var(--line-strong);border-radius:999px;color:#fff;font:700 12.5px var(--sans);padding:8px 12px;cursor:pointer}
   .tela .breve{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted);font-weight:700;font-size:15px}
-  .vitrine{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:46px}
+  .vitrine{display:grid;grid-template-columns:repeat(3,minmax(0,300px));justify-content:center;gap:24px;margin-top:46px}
   .vitrine figure{margin:0}
   .vitrine figcaption{margin-top:12px;font-size:14.5px;color:var(--muted)}
   .vitrine figcaption b{display:block;color:var(--txt);font-size:15.5px}
   .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink);margin-bottom:4px}
-  @media(max-width:980px){.vitrine{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:980px){.vitrine{grid-template-columns:repeat(2,minmax(0,300px))}}@media(max-width:560px){.vitrine{grid-template-columns:minmax(0,320px)}}
 
-  .blocos{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
+  .blocos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
   .bloco{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 26px 24px}
   .bloco .n{font-family:var(--serif);font-size:15px;color:var(--red-ink);font-weight:800}
   .bloco h3{font-size:20px;margin-top:6px}
@@ -142,6 +142,17 @@
   footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted-2);font-size:14px}
   .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
 
+  /* tudo centralizado (pedido do Samurai em 07/12/2026) */
+  section .wrap,.hero-grid>div:first-child{text-align:center}
+  .lead,.hero-sub,.virada,.lista-dor{margin-left:auto;margin-right:auto}
+  .hero-cta,.contagem{justify-content:center}
+  .lista-dor li{border-left:1px solid var(--line);border-top:3px solid var(--red)}
+  .agenda{max-width:640px;margin-left:auto;margin-right:auto}
+  .agenda div{grid-template-columns:1fr 2fr;text-align:left}.agenda b{text-align:right}
+  .oferta{text-align:center}.oferta .selo{left:50%;transform:translateX(-50%)}
+  .oferta li{padding-left:0}.oferta li::before{position:static;margin-right:8px}
+  .faq summary::after{float:none;margin-left:10px}
+  .foot{justify-content:center;text-align:center}
   body.js .reveal{opacity:0;transform:translateY(18px)}
   body.js .reveal.in{opacity:1;transform:none;transition:opacity .6s,transform .6s}
   @media(prefers-reduced-motion:reduce){body.js .reveal{opacity:1;transform:none}.tela::before,.eyebrow i{animation:none}}
@@ -164,8 +175,7 @@
       <a class="btn btn-red btn-lg" href="#ingresso">Quero meu lugar por R$ 97</a>
       <a class="btn btn-ghost btn-lg" href="#vitrine">Ver os vídeos</a>
     </div>
-    <p class="hero-tiny">Lote 1. Depois dele, o ingresso vai para R$ 497.</p>
-    <div class="contagem" id="contagem" aria-label="Tempo até a Masterclass">
+   <div class="contagem" id="contagem" aria-label="Tempo até a Masterclass">
       <div><b data-u="d">--</b><span>dias</span></div><div><b data-u="h">--</b><span>horas</span></div><div><b data-u="m">--</b><span>min</span></div>
     </div>
   </div>
@@ -277,7 +287,7 @@
   // vídeos da vitrine: entram conforme ficam prontos (troque o src pelo endereço publicado)
   var VIDEOS = [
     {src:"videos/avatar-auxilio-acidente.mp4", tag:"Avatar", titulo:"Avatar do Samurai com a voz dele", texto:"Auxílio-acidente em 44 segundos"},
-   {src:"videos/anuncio-motion.mp4", tag:"Motion", titulo:"Anúncio com telas animadas", texto:"Jurisprudência que não existe"},
+    {src:"videos/avatar-loira-auxilio-acidente.mp4", tag:"Avatar", titulo:"Repórter criada com IA", texto:"Auxílio-acidente: o INSS te deu alta?"},
     {src:"", tag:"Em breve", titulo:"Próximo vídeo", texto:"Entra aqui assim que ficar pronto"}
   ];
   // Kiwify, produto "Masterclass Vídeos com IA para Advogados" (criado em 07/12/2026)
