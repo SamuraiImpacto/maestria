@@ -47,7 +47,23 @@
   .lista{list-style:none;padding:0;margin:30px auto 0;max-width:520px;display:grid;gap:12px}
   .lista li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--muted)}
   .lista li b{display:block;color:var(--txt);margin-bottom:2px}
-  .rodape{margin-top:44px;font-size:.88rem;color:#6f6f78}
+  .dois{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px 22px}
+  .dois h2{font-size:1.3rem;margin-top:8px}
+  .dois p.sub{color:var(--muted);margin:8px auto 0;max-width:46ch;font-size:.98rem}
+  .dois form{display:grid;gap:12px;max-width:420px;margin:20px auto 0;text-align:left}
+  .dois fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+  .dois legend{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px;text-align:center;width:100%}
+  .dois label{font-size:.88rem;color:var(--muted);display:grid;gap:5px}
+  .dois input{font:inherit;font-size:16px;color:var(--txt);background:#0d0d10;border:1px solid var(--line-strong);border-radius:12px;padding:12px 14px}
+  .dois input:focus{outline:none;border-color:var(--red-ink)}
+  .dois .isca{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .dois button{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:999px;padding:15px 24px;margin-top:6px;background:var(--red);color:#fff;cursor:pointer}
+  .dois button[disabled]{opacity:.6;cursor:wait}
+  .dois .msg{min-height:1.4em;text-align:center;font-size:.95rem;color:var(--amber)}
+  .dois .ok{display:none;text-align:center}
+  .dois .ok.on{display:block}
+  .dois .ok p{color:var(--txt);margin-top:10px}
+  .dois .ok .btn{margin-top:16px}  .rodape{margin-top:44px;font-size:.88rem;color:#6f6f78}
   /* entrada leve */
   .sobe{opacity:0;transform:translateY(14px);animation:sobe .6s cubic-bezier(.2,.7,.2,1) forwards}
   .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}.d4{animation-delay:.38s}
@@ -72,8 +88,32 @@
     <p class="aviso"><b>Importante:</b> peça a entrada com o <b>mesmo número de WhatsApp que você usou na compra</b>. Eu confiro cada pedido na lista de compras antes de liberar, então a entrada pode levar algumas horas.</p>
   </section>
 
+  <section class="dois sobe d4" id="dois">
+    <span class="num" style="font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red-ink)">Comprou 2 acessos?</span>
+    <h2>Cadastre aqui a segunda pessoa</h2>
+    <p class="sub">Assim eu já sei quem é e libero a entrada dos dois no grupo. Leva 30 segundos.</p>
+    <form id="form-dois" novalidate>
+      <fieldset>
+        <legend>Quem comprou</legend>
+        <label>Seu nome<input name="comprador_nome" autocomplete="name" required maxlength="80"></label>
+        <label>WhatsApp usado na compra, com DDD<input name="comprador_whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required maxlength="20"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Segundo acesso</legend>
+        <label>Nome da pessoa<input name="segundo_nome" required maxlength="80"></label>
+        <label>WhatsApp dela, com DDD<input name="segundo_whatsapp" type="tel" inputmode="tel" placeholder="(11) 99999-9999" required maxlength="20"></label>
+      </fieldset>
+      <input class="isca" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Enviar a segunda pessoa</button>
+      <p class="msg" id="msg-dois" role="status" aria-live="polite"></p>
+    </form>
+    <div class="ok" id="ok-dois">
+      <h2>Recebido.</h2>
+      <p>Agora mande o link do grupo para <b id="nome-dois">a pessoa</b>. Ela pede para entrar com o número dela e eu libero.</p>
+      <a id="mandar-dois" class="btn" href="#" target="_blank" rel="noopener">Mandar o link pelo WhatsApp</a>
+    </div>
+  </section>
   <ul class="lista sobe d4">
-    <li><b>Comprou o ingresso de 2 acessos?</b>Mande esta página para a pessoa do seu time e avise no grupo o nome dela, para eu liberar a entrada.</li>
     <li><b>Comprou com outro número?</b>Responda o e-mail de confirmação da compra com o número certo e eu libero.</li>
     <li><b>Não achou o e-mail?</b>Olhe na caixa de spam ou promoções. O comprovante vem da Kiwify.</li>
   </ul>
@@ -87,6 +127,25 @@
   var a = document.getElementById("grupo");
   if (GRUPO) { a.href = GRUPO; }
   else { a.setAttribute("aria-disabled", "true"); document.getElementById("grupo-txt").textContent = "Link do grupo liberado em instantes"; }
-</script>
-</body>
+  /* Segundo acesso: vai direto para o WhatsApp do Samurai pela edge masterclass-acesso
+     (pedido dele em 07/12/2026: nada de depender de e-mail). */
+  var EDGE = "https://xiwjtgyidguhvwpveokz.supabase.co/functions/v1/masterclass-acesso";
+  var fd = document.getElementById("form-dois"), msg = document.getElementById("msg-dois");
+  fd.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var dados = {}; new FormData(fd).forEach(function (v, k) { dados[k] = String(v).trim(); });
+    if (!dados.comprador_nome || !dados.comprador_whatsapp || !dados.segundo_nome || !dados.segundo_whatsapp) { msg.textContent = "Preencha os quatro campos."; return; }
+    var b = fd.querySelector("button"); b.disabled = true; b.textContent = "Enviando..."; msg.textContent = "";
+    fetch(EDGE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) throw new Error(j.erro || "Não deu certo. Tente de novo.");
+        var n = dados.segundo_whatsapp.replace(/\D/g, ""); if (n.length <= 11) n = "55" + n;
+        document.getElementById("nome-dois").textContent = dados.segundo_nome.split(" ")[0];
+        document.getElementById("mandar-dois").href = "https://wa.me/" + n + "?text=" + encodeURIComponent("Te coloquei na Masterclass de vídeos com IA do Samurai, sábado 19/12 às 9h. Entra no grupo por este link (a entrada é aprovada por ele): " + GRUPO);
+        fd.style.display = "none"; document.getElementById("ok-dois").classList.add("on");
+      })
+      .catch(function (err) { msg.textContent = err.message || "Não deu certo. Tente de novo."; b.disabled = false; b.textContent = "Enviar a segunda pessoa"; });
+  });
+</script></body>
 </html>
