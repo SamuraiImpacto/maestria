@@ -9,5 +9,3 @@ manutencao/_cache_zips/
 # backups locais das LPs antes de tirar o bloco do Embaixador (24/10/2026)
 *.antes-embaixador
 
-# vídeos da Masterclass: só sobem depois do sim dele (publicação)
-masterclass/videos/
