@@ -249,13 +249,14 @@
 </div></section>
 
 <section id="ingresso"><div class="wrap centro">
-  <span class="kicker reveal">Ingresso · lote 1</span>
+  <span class="kicker reveal">Ingresso · <span data-lote="nome">lote 1</span></span>
   <h2 class="sec reveal">Venha sozinho <span class="red">ou traga alguém do time.</span></h2>
+  <p class="lead reveal" data-lote="aviso">Lote 1 até 24 de dezembro. Depois, o ingresso sobe para R$ 147.</p>
   <div class="ofertas">
     <div class="oferta reveal">
       <h3>1 acesso</h3>
       <p class="de">De R$ 497</p>
-      <p class="preco"><small>R$</small>97</p>
+      <p class="preco"><small>R$</small><span data-lote="um">97</span></p>
       <ul><li>Masterclass ao vivo no dia 16/01</li><li>As ferramentas e o custo de cada vídeo</li><li>Os roteiros e prompts usados na aula</li></ul>
       <a class="btn btn-red btn-lg" data-checkout="um" href="#ingresso">Quero 1 acesso</a>
     </div>
@@ -263,7 +264,7 @@
       <span class="selo">Para o escritório</span>
       <h3>2 acessos</h3>
       <p class="de">De R$ 994</p>
-      <p class="preco"><small>R$</small>147</p>
+      <p class="preco"><small>R$</small><span data-lote="dois">147</span></p>
       <ul><li>Tudo do acesso individual</li><li>Mais um acesso para alguém do seu time</li><li>Quem vai produzir aprende junto com você</li></ul>
       <a class="btn btn-red btn-lg" data-checkout="dois" href="#ingresso">Quero 2 acessos</a>
     </div>
@@ -285,7 +286,7 @@
 <section class="final"><div class="wrap">
   <h2 class="reveal">Daqui a um ano, você vai desejar <span class="red">ter começado neste sábado.</span></h2>
   <p class="reveal">O cliente que procura no celular escolhe quem ele já viu explicando. Que seja você.</p>
-  <a class="btn btn-red btn-lg reveal" href="#ingresso">Garantir meu lugar por R$ 97</a>
+  <a class="btn btn-red btn-lg reveal" href="#ingresso">Garantir meu lugar por R$ <span data-lote="um">97</span></a>
 </div></section>
 
 <footer><div class="wrap foot">
@@ -301,8 +302,27 @@
     {src:"videos/avatar-loira-auxilio-acidente.mp4", tag:"Avatar", titulo:"Repórter criada com IA", texto:"Auxílio-acidente: o INSS te deu alta?"},
     {src:"videos/avatar-loira-caminhoneiro.mp4", tag:"Avatar", titulo:"Repórter criada com IA, no posto", texto:"Caminhoneiro: te pagaram tudo?"}
   ];
-  // Kiwify, produto "Masterclass Vídeos com IA para Advogados" (criado em 07/12/2026)
-  var CHECKOUT = {um:"https://pay.kiwify.com.br/tQ0O6pE", dois:"https://pay.kiwify.com.br/J0Np6xa"};
+  // Lotes (decisão de 07/12/2026). Cada lote vale até a data "ate" (horário de Brasília).
+  // A página troca preço, aviso e checkout sozinha. Kiwify, produto "Masterclass Vídeos com IA para Advogados".
+  // Lote sem checkout próprio ainda: o botão avisa que o lote está abrindo, para nunca cobrar o preço do lote errado.
+  var LOTES = [
+    {nome:"lote 1", ate:"2026-12-24T23:59:59-03:00", um:97,  dois:147, proximo:147,
+     checkout:{um:"https://pay.kiwify.com.br/tQ0O6pE", dois:"https://pay.kiwify.com.br/J0Np6xa"}},
+    {nome:"lote 2", ate:"2027-01-10T23:59:59-03:00", um:147, dois:197, proximo:197, checkout:{}},
+    {nome:"lote 3", ate:"2027-01-16T09:00:00-03:00", um:197, dois:247, proximo:null, checkout:{}}
+  ];
+  var agora = Date.now(), L = LOTES[LOTES.length-1];
+  for (var k = 0; k < LOTES.length; k++) { if (agora <= new Date(LOTES[k].ate).getTime()) { L = LOTES[k]; break; } }
+  var CHECKOUT = L.checkout;
+  var MES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  var fim = new Date(new Date(L.ate).getTime() - 3*3600000);
+  var quando = fim.getUTCDate() + " de " + MES[fim.getUTCMonth()];
+  [].slice.call(document.querySelectorAll('[data-lote]')).forEach(function(el){
+    var c = el.getAttribute('data-lote');
+    if (c === 'nome') el.textContent = L.nome;
+    else if (c === 'um' || c === 'dois') el.textContent = L[c];
+    else if (c === 'aviso') el.textContent = L.proximo ? (L.nome.charAt(0).toUpperCase() + L.nome.slice(1) + " até " + quando + ". Depois, o ingresso sobe para R$ " + L.proximo + ".") : "Último lote, até o começo da aula.";
+  });
 
   var grade = document.getElementById('grade');
   VIDEOS.forEach(function(v, i){
@@ -334,7 +354,8 @@
   var r = new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); r.unobserve(e.target); } }); }, {threshold:.12});
   [].slice.call(document.querySelectorAll('.reveal')).forEach(function(el){ r.observe(el); });
 
-  [].slice.call(document.querySelectorAll('[data-checkout]')).forEach(function(a){ var u = CHECKOUT[a.getAttribute('data-checkout')]; if(u) a.href = u; });
+  [].slice.call(document.querySelectorAll('[data-checkout]')).forEach(function(a){ var u = CHECKOUT[a.getAttribute('data-checkout')];
+    if(u) a.href = u; else { a.removeAttribute('href'); a.textContent = 'Abrindo o ' + L.nome; a.style.opacity = '.6'; } });
 
   var alvo = new Date('2027-01-16T09:00:00-03:00').getTime();
   function conta(){ var s = Math.max(0, alvo - Date.now()) / 1000;
