@@ -142,6 +142,26 @@
   footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted-2);font-size:14px}
   .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
 
+  .provas{list-style:none;padding:0;margin:22px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:14px;color:var(--muted)}
+  .provas li::before{content:"✓";color:var(--green);font-weight:900;margin-right:7px}
+  .historia{max-width:680px;margin:26px auto 0;display:grid;gap:16px;color:var(--muted);font-size:clamp(1.02rem,1.3vw,1.12rem);line-height:1.7}
+  .historia b{color:var(--txt)}
+  .quem{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:center;max-width:960px;margin:0 auto}
+  .quem img{width:100%;border-radius:24px;border:1px solid var(--line-strong);box-shadow:0 40px 80px -40px rgba(0,0,0,.9);aspect-ratio:4/5;object-fit:cover;background:var(--panel-2)}
+  .numeros{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:26px}
+  .numeros div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;min-width:170px}
+  .numeros b{display:block;font-family:var(--serif);font-size:30px;font-weight:900;color:var(--red-ink);line-height:1.1}
+  .numeros span{font-size:14px;color:var(--muted)}
+  @media(max-width:860px){.quem{grid-template-columns:1fr;gap:28px}.quem img{max-width:300px;margin:0 auto}}
+  .para{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px;max-width:900px;margin-left:auto;margin-right:auto}
+  .para div{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+  .para h3{font-size:19px;margin-bottom:12px}
+  .para ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;color:var(--muted);font-size:15.5px}
+  .para .sim li::before{content:"✓";color:var(--green);font-weight:900;margin-right:8px}
+  .para .nao li::before{content:"✕";color:var(--red-ink);font-weight:900;margin-right:8px}
+  @media(max-width:760px){.para{grid-template-columns:1fr}}
+  .oferta .de[hidden]{display:none}
+
   /* tudo centralizado (pedido do Samurai em 07/12/2026) */
   section .wrap,.hero-grid>div:first-child{text-align:center}
   .lead,.hero-sub,.virada,.lista-dor{margin-left:auto;margin-right:auto}
@@ -175,6 +195,11 @@
       <a class="btn btn-red btn-lg" href="#ingresso">Quero meu lugar por R$ 97</a>
       <a class="btn btn-ghost btn-lg" href="#vitrine">Ver os vídeos</a>
     </div>
+    <ul class="provas">
+      <li>Todos os vídeos desta página foram feitos com o método da Masterclass</li>
+      <li>Sem câmera, sem estúdio, sem editor</li>
+      <li>Roteiro dentro das regras da OAB</li>
+    </ul>
    <div class="contagem" id="contagem" aria-label="Tempo até a Masterclass">
       <div><b data-u="d">--</b><span>dias</span></div><div><b data-u="h">--</b><span>horas</span></div><div><b data-u="m">--</b><span>min</span></div>
     </div>
@@ -200,6 +225,16 @@
   <h2 class="sec reveal">Nenhum desses vídeos <span class="red">precisou de câmera, estúdio ou editor.</span></h2>
   <p class="lead reveal">Aperte o som. É isso que você vai sair fazendo, na sua área e com a sua cara.</p>
   <div class="vitrine" id="grade"></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="kicker reveal">Bastidores</span>
+  <h2 class="sec reveal">Meu avatar errou tudo <span class="red">antes de acertar.</span></h2>
+  <div class="historia reveal">
+    <p>Antes de ensinar, eu apanhei do meu próprio avatar.</p>
+    <p>A IA mexeu no meu rosto, colocou tatuagem no lugar errado, sumiu com o meu relógio e me vestiu com roupa que eu nunca usei. E o pior: a própria IA olhava o resultado e dizia que estava certo.</p>
+    <p><b>Cada erro desse virou uma regra do método.</b> É esse passo a passo, com as regras que nasceram dos erros, que você aprende na Masterclass. Você não precisa passar pelo que eu passei.</p>
+  </div>
 </div></section>
 
 <section class="oab"><div class="wrap">
@@ -236,6 +271,44 @@
 </div></section>
 
 <section><div class="wrap">
+  <span class="kicker reveal">É para você?</span>
+  <h2 class="sec reveal">Feita para o advogado <span class="red">que precisa aparecer.</span></h2>
+  <div class="para">
+    <div class="sim reveal"><h3>É para você se</h3><ul>
+      <li>Sabe que precisa de vídeo e não consegue gravar com frequência</li>
+      <li>Não gosta de aparecer ou de ouvir a própria voz</li>
+      <li>Quer postar toda semana sem pagar editor todo mês</li>
+      <li>Quer usar IA sem arriscar problema na OAB</li>
+      <li>Tem alguém no escritório que pode produzir junto</li>
+    </ul></div>
+    <div class="nao reveal"><h3>Não é para você se</h3><ul>
+      <li>Procura fórmula para prometer resultado ao cliente</li>
+      <li>Quer só assistir, sem fazer junto</li>
+      <li>Espera ficar famoso sem postar com constância</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="quem">
+    <img class="reveal" src="/img/rodrigo-goltzman.jpg" alt="Rodrigo Goltzman, o Samurai" loading="lazy" decoding="async" width="720" height="900">
+    <div>
+      <span class="kicker reveal">Quem vai te ensinar</span>
+      <h2 class="sec reveal">Eu sou o Rodrigo. <span class="red">Me chamam de Samurai.</span></h2>
+      <div class="historia reveal">
+        <p>Não sou advogado. E é exatamente por isso que eu enxergo o que o advogado não vê no próprio marketing.</p>
+        <p>Sou CEO e cofundador da Impacto, assessoria de marketing jurídico, e do Samurai Lab. Nos últimos anos vi <b>mais de 300 escritórios por dentro</b>: o anúncio, o atendimento, o que vira contrato e o que se perde no caminho.</p>
+        <p>Hoje uso IA no dia a dia do meu negócio. Os vídeos desta página saíram do mesmo método que eu vou abrir na Masterclass, com os erros e os acertos.</p>
+      </div>
+      <div class="numeros">
+        <div class="reveal"><b>+300</b><span>escritórios vistos por dentro</span></div>
+        <div class="reveal"><b>2 empresas</b><span>Impacto e Samurai Lab</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
   <span class="kicker reveal">Como vai ser</span>
   <h2 class="sec reveal">Sábado, 16 de janeiro, <span class="red">às 9h.</span></h2>
   <p class="lead reveal">Ao vivo, mão na massa, com tempo para perguntas. Se a turma precisar, a gente estende, com pausa para o almoço.</p>
@@ -255,17 +328,17 @@
   <div class="ofertas">
     <div class="oferta reveal">
       <h3>1 acesso</h3>
-      <p class="de">De R$ 497</p>
+      <p class="de" data-de="um">De R$ 147</p>
       <p class="preco"><small>R$</small><span data-lote="um">97</span></p>
-      <ul><li>Masterclass ao vivo no dia 16/01</li><li>As ferramentas e o custo de cada vídeo</li><li>Os roteiros e prompts usados na aula</li></ul>
+      <ul><li>Masterclass ao vivo no sábado, 16/01, a partir das 9h</li><li>Tempo para tirar dúvidas ao vivo</li><li>A gravação editada, liberada depois, para rever quando quiser</li><li>Um assistente de IA treinado no conteúdo da aula para tirar suas dúvidas depois do curso</li><li>As ferramentas abertas na tela, com o custo de cada vídeo</li><li>Os roteiros e prompts usados na aula</li><li>O calendário de vídeos da sua semana, montado na aula</li></ul>
       <a class="btn btn-red btn-lg" data-checkout="um" href="#ingresso">Quero 1 acesso</a>
     </div>
     <div class="oferta dupla reveal">
       <span class="selo">Para o escritório</span>
       <h3>2 acessos</h3>
-      <p class="de">De R$ 994</p>
+      <p class="de" data-de="dois">De R$ 197</p>
       <p class="preco"><small>R$</small><span data-lote="dois">147</span></p>
-      <ul><li>Tudo do acesso individual</li><li>Mais um acesso para alguém do seu time</li><li>Quem vai produzir aprende junto com você</li></ul>
+      <ul><li>Tudo do acesso individual, para duas pessoas</li><li>Mais um acesso para alguém do seu time</li><li>Quem vai produzir os vídeos aprende junto com você</li><li>Cada pessoa com o próprio acesso à gravação e ao assistente de IA</li></ul>
       <a class="btn btn-red btn-lg" data-checkout="dois" href="#ingresso">Quero 2 acessos</a>
     </div>
   </div>
@@ -275,12 +348,21 @@
   <h2 class="sec centro reveal">Perguntas</h2>
   <div class="faq">
     <details class="reveal"><summary>Preciso saber editar vídeo?</summary><p>Não. A Masterclass parte do zero e mostra cada passo na tela.</p></details>
-    <details class="reveal"><summary>Como funcionam os 2 acessos?</summary><p>Depois da compra, você informa o nome e o e-mail da segunda pessoa, e ela recebe o acesso dela.</p></details>
+    <details class="reveal"><summary>Como funcionam os 2 acessos?</summary><p>Depois da compra, na própria página de confirmação, você informa o nome e o WhatsApp da segunda pessoa. Ela entra no grupo da Masterclass junto com você.</p></details>
     <details class="reveal"><summary>Preciso aparecer no vídeo?</summary><p>Não. Você aprende a fazer o avatar que fala por você, com a sua voz ou com outra voz, sem ligar a câmera.</p></details>
     <details class="reveal"><summary>Vou precisar pagar ferramentas?</summary><p>Algumas têm plano grátis e outras são pagas. Na aula você vê quais são, quanto custa cada uma e quanto sai cada vídeo, para decidir com o número na mão.</p></details>
     <details class="reveal"><summary>Posso usar outra voz que não seja a minha?</summary><p>Pode. Você aprende a fazer com a sua voz e também com outras vozes, para quem não gosta de se ouvir.</p></details>
     <details class="reveal"><summary>Os vídeos respeitam o Provimento 205 da OAB?</summary><p>Os roteiros passam pela régua da OAB e o dado jurídico é conferido na fonte oficial. A responsabilidade pelo que vai ao ar continua sendo do advogado.</p></details>
+    <details class="reveal"><summary>Vou ter acesso à gravação depois?</summary><p>Vai. A Masterclass é ao vivo, mas é gravada, e a gravação editada fica liberada para você rever quando quiser.</p></details>
+    <details class="reveal"><summary>E se eu travar quando for fazer sozinho?</summary><p>Você não fica sozinho. Depois do curso, um assistente de IA treinado no conteúdo da aula responde as suas dúvidas, e o material da aula fica com você para consultar a cada vídeo.</p></details>
+    <details class="reveal"><summary>Preciso comprar o MaestrIA para aproveitar a Masterclass?</summary><p>Não. A Masterclass é completa por si só: você sai dela sabendo fazer os seus vídeos com o seu avatar. O MaestrIA é o passo seguinte, para quem quiser o sistema completo de captação do escritório.</p></details>
   </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="kicker reveal">Depois da aula</span>
+  <h2 class="sec reveal">Gravar é a <span class="red">primeira parte.</span></h2>
+  <p class="lead reveal">A Masterclass resolve o seu vídeo: você presente no Instagram sem depender de câmera, de editor e da sua agenda. Para quem quiser ir além do vídeo e montar a captação inteira do escritório, o passo seguinte é o MaestrIA Marketing. Na aula você conhece o caminho, sem compromisso.</p>
 </div></section>
 
 <section class="final"><div class="wrap">
@@ -306,14 +388,17 @@
   // A página troca preço, aviso e checkout sozinha. Kiwify, produto "Masterclass Vídeos com IA para Advogados".
   // Lote sem checkout próprio ainda: o botão avisa que o lote está abrindo, para nunca cobrar o preço do lote errado.
   var LOTES = [
-    {nome:"lote 1", ate:"2026-12-24T23:59:59-03:00", um:97,  dois:147, proximo:147,
+    {nome:"lote 1", ate:"2026-12-24T23:59:59-03:00", um:97,  dois:147, proximo:147, de:{um:147, dois:197},
      checkout:{um:"https://pay.kiwify.com.br/tQ0O6pE", dois:"https://pay.kiwify.com.br/J0Np6xa"}},
-    {nome:"lote 2", ate:"2027-01-10T23:59:59-03:00", um:147, dois:197, proximo:197, checkout:{}},
-    {nome:"lote 3", ate:"2027-01-16T09:00:00-03:00", um:197, dois:247, proximo:null, checkout:{}}
+    {nome:"lote 2", ate:"2027-01-10T23:59:59-03:00", um:147, dois:197, proximo:197, de:{um:197, dois:247}, checkout:{}},
+    {nome:"lote 3", ate:"2027-01-16T09:00:00-03:00", um:197, dois:247, proximo:null, de:null, checkout:{}}
   ];
   var agora = Date.now(), L = LOTES[LOTES.length-1];
   for (var k = 0; k < LOTES.length; k++) { if (agora <= new Date(LOTES[k].ate).getTime()) { L = LOTES[k]; break; } }
   var CHECKOUT = L.checkout;
+  // "De R$": sempre o preço do próximo lote, que vai mesmo ser cobrado; no último lote some.
+  [].slice.call(document.querySelectorAll('[data-de]')).forEach(function(el){
+    var v = L.de && L.de[el.getAttribute('data-de')]; if (v) el.textContent = 'De R$ ' + v; else el.hidden = true; });
   var MES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
   var fim = new Date(new Date(L.ate).getTime() - 3*3600000);
   var quando = fim.getUTCDate() + " de " + MES[fim.getUTCMonth()];
