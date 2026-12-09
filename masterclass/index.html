@@ -86,6 +86,11 @@
   .tela .breve{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted);font-weight:700;font-size:15px}
   .vitrine{display:grid;grid-template-columns:repeat(4,minmax(0,260px));justify-content:center;gap:24px;margin-top:46px}
   .vitrine figure{margin:0}
+.categoria{margin-top:64px}
+.categoria h3{margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:900}
+.categoria h3::before{content:"";display:block;width:36px;height:3px;background:var(--red-ink);margin:0 auto 14px;border-radius:2px}
+.categoria>p{margin:8px auto 0;max-width:560px;color:var(--muted);font-size:15.5px}
+.categoria .vitrine{margin-top:26px}
   .vitrine figcaption{margin-top:12px;font-size:14.5px;color:var(--muted)}
   .vitrine figcaption b{display:block;color:var(--txt);font-size:15.5px}
   .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink);margin-bottom:4px}
@@ -225,7 +230,7 @@
   <h2 class="sec reveal">Nenhum desses vídeos <span class="red">precisou de câmera, estúdio ou editor.</span></h2>
   <p class="lead reveal">Aperte o som. É isso que você vai sair fazendo, na sua área e com a sua cara.</p>
   <p class="lead reveal">Todos eles estão sendo lapidados todos os dias para ficarem perfeitos, e novos modelos entram nos próximos dias.</p>
-  <div class="vitrine" id="grade"></div>
+  <div id="grade"></div>
 </div></section>
 
 <section><div class="wrap">
@@ -409,11 +414,25 @@
     else if (c === 'aviso') el.textContent = L.proximo ? (L.nome.charAt(0).toUpperCase() + L.nome.slice(1) + " até " + quando + ". Depois, o ingresso sobe para R$ " + L.proximo + ".") : "Último lote, até o começo da aula.";
   });
 
+  // vitrine separada por formato (pedido de 09/12/2026); formato novo entra aqui e o vídeo usa o mesmo nome em "tag"
+  var CATEGORIAS = [
+    {tag:"Teatrinho", texto:"Uma conversa encenada entre personagens criados com IA, com corte seco de um para o outro."},
+    {tag:"Avatar", texto:"Uma pessoa falando direto com quem assiste: você, com a sua voz, ou um personagem criado com IA."},
+    {tag:"Tela dividida", texto:"Um personagem comentando, em cima, o caso que aparece embaixo."}
+  ];
   var grade = document.getElementById('grade');
-  VIDEOS.forEach(function(v, i){
-    var f = document.createElement('figure'); f.className = 'reveal';
-    f.innerHTML = '<div class="tela" data-video="'+i+'"></div><figcaption><span class="tag">'+v.tag+'</span><b>'+v.titulo+'</b>'+v.texto+'</figcaption>';
-    grade.appendChild(f);
+  CATEGORIAS.forEach(function(c){
+    var itens = VIDEOS.map(function(v, i){ return {v:v, i:i}; }).filter(function(x){ return x.v.tag === c.tag; });
+    if(!itens.length) return;
+    var bloco = document.createElement('div'); bloco.className = 'categoria';
+    bloco.innerHTML = '<h3 class="reveal">'+c.tag+'</h3><p class="reveal">'+c.texto+'</p>';
+    var g = document.createElement('div'); g.className = 'vitrine';
+    itens.forEach(function(x){
+      var f = document.createElement('figure'); f.className = 'reveal';
+      f.innerHTML = '<div class="tela" data-video="'+x.i+'"></div><figcaption><b>'+x.v.titulo+'</b>'+x.v.texto+'</figcaption>';
+      g.appendChild(f);
+    });
+    bloco.appendChild(g); grade.appendChild(bloco);
   });
 
   function montar(tela){
